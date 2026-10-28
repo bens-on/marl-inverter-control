@@ -1,0 +1,16 @@
+{
+  "status": "provisional settings; validate before training",
+  "seed": 469,
+  "feeder": "modified Baran-Wu 33-bus, OpenDSS model pending verification",
+  "voltage_band_pu": [0.95, 1.05],
+  "candidate_inverters": [
+    {"id": "pv_1", "bus_label": "6", "rating_kva": 500},
+    {"id": "pv_2", "bus_label": "18", "rating_kva": 500},
+    {"id": "pv_3", "bus_label": "33", "rating_kva": 500}
+  ],
+  "load_multiplier_range": [0.5, 1.5],
+  "solar_fraction_range": [0.0, 1.0],
+  "control_interval_minutes": 5,
+  "episode_steps": 288,
+  "training_seeds": [469, 470, 471]
+}

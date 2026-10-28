@@ -1,0 +1,35 @@
+# Grid Controller
+
+A research starting point for cooperative control of several PV inverters on a modified 33-bus distribution feeder. The revised question is: **Can decentralized inverter policies trained with a shared feeder-wide objective reduce voltage violations without excessive PV curtailment or branch overloads?**
+
+The October 18 proposal and `proposal_feedback.rtf` are retained unchanged in this directory. The feedback takes precedence for the working design: multi-agent reinforcement learning, centralized training with decentralized execution (CTDE), joint P/Q control, and an OpenDSS-based feeder. This foundation does not contain a trained policy or a validated feeder simulation.
+
+## Start here
+
+1. Read [the implementation plan](docs/PROJECT_PLAN.md), particularly the assumptions and first milestone.
+2. Run the dependency-free engineering checks from the project root:
+   ```sh
+   PYTHONPATH=src python3 -m unittest discover -s tests -v
+   ```
+3. Create a research environment when ready:
+   ```sh
+   python3 -m venv .venv
+   source .venv/bin/activate
+   python -m pip install -e '.[research]'
+   jupyter lab notebooks/01_foundation.ipynb
+   ```
+   Research dependencies are intentionally not version-pinned before an integration smoke test. After validating your environment, capture `python -m pip freeze > requirements-lock.txt` and record the Python and OpenDSS engine versions. Quarto is a separate optional installation for the final report.
+4. Implement and validate the feeder adapter against [the backend contract](docs/FEEDER_CONTRACT.md). Start with a converged no-PV case before training.
+
+## What is ready
+
+- `src/grid_controller/core.py`: feasible P/Q projection, global reward components, Volt–VAR baseline, and simulator interface.
+- `tests/test_core.py`: capability, invalid-input, baseline-direction, reward, and failed-solve checks.
+- `configs/study.json`: explicitly provisional starting parameters, not an authoritative feeder configuration. These are planning settings; the core does not automatically load this file.
+- `notebooks/01_foundation.ipynb`: runnable constraint/reward walkthrough and experiment checklist.
+- `docs/PROJECT_PLAN.md`: revised scope, CTDE design, staged work, and evaluation protocol.
+- `data/feeders/README.md`: required model provenance and validation evidence.
+
+Positive P and Q represent injection into the feeder. Power is in kW/kvar/kVA; voltage and loading are per-unit. The baseline curve and reward are study choices, not a grid-code compliance claim. Nighttime VAR availability remains a feeder-model decision; the mathematical capability function alone does not encode inverter cut-in/cut-out behavior.
+
+The next concrete milestone is a reproducible OpenDSS solve with three manually controlled PV systems and checked P/Q signs. Train only after that milestone passes.

@@ -1,0 +1,5 @@
+! Three balanced PV agents. Ideal efficiency; no automatic controls.
+New XYCurve.multi_eff Npts=2 Xarray=[0 1] Yarray=[1 1]
+New PVSystem.pv6 Bus1=bus6.1.2.3 Phases=3 Conn=wye kV=12.66 kVA=500 Pmpp=400 Irradiance=1 %Pmpp=100 EffCurve=multi_eff %CutIn=0 %CutOut=0 Model=1 Vminpu=0.5 Vmaxpu=1.5 Balanced=yes WattPriority=yes PFPriority=no kvarMax=500 kvarMaxAbs=500 %PMinNoVars=0 %PMinkvarMax=0 kvar=0
+New PVSystem.pv18 Bus1=bus18.1.2.3 Phases=3 Conn=wye kV=12.66 kVA=500 Pmpp=400 Irradiance=1 %Pmpp=100 EffCurve=multi_eff %CutIn=0 %CutOut=0 Model=1 Vminpu=0.5 Vmaxpu=1.5 Balanced=yes WattPriority=yes PFPriority=no kvarMax=500 kvarMaxAbs=500 %PMinNoVars=0 %PMinkvarMax=0 kvar=0
+New PVSystem.pv33 Bus1=bus33.1.2.3 Phases=3 Conn=wye kV=12.66 kVA=500 Pmpp=400 Irradiance=1 %Pmpp=100 EffCurve=multi_eff %CutIn=0 %CutOut=0 Model=1 Vminpu=0.5 Vmaxpu=1.5 Balanced=yes WattPriority=yes PFPriority=no kvarMax=500 kvarMaxAbs=500 %PMinNoVars=0 %PMinkvarMax=0 kvar=0

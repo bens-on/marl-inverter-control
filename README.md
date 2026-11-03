@@ -37,3 +37,7 @@ The next concrete milestone is adding one manually controlled PV inverter and ch
 ## Single-inverter experiment
 
 After verifying the base feeder, follow [the single-inverter walkthrough](docs/SINGLE_INVERTER_WALKTHROUGH.md). Run `python scripts/check_single_inverter.py` to compare -200, 0, and +200 kvar at fixed 400 kW on bus 18. The script checks delivered power, voltage response, capability, and agreement with the independent reference. The separate `SinglePV.dss` leaves the base model intact.
+
+## Three-agent learning prototype
+
+See [the CTDE walkthrough](docs/MARL_START.md) for training, held-out evaluation, checkpoints, and the interactive `02_three_agents.ipynb` notebook. This is a working one-step centralized-baseline policy-gradient experiment; temporal control and a full research evaluation remain future work.

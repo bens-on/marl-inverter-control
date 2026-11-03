@@ -1,0 +1,12 @@
+! Generated from MATPOWER case33bw; see source/LICENSE and provenance.json
+Clear
+Set DefaultBaseFrequency=60
+New Circuit.ieee33 Bus1=bus1 BasekV=12.66 pu=1 Phases=3 Frequency=60
+! Near-ideal source, not a measured fault equivalent.
+Edit Vsource.source R1=0.000001 X1=0.000001 R0=0.000001 X0=0.000001
+Redirect Lines.dss
+Redirect Loads.dss
+Set VoltageBases=[12.66]
+CalcVoltageBases
+Set Mode=Snapshot ControlMode=Off LoadMult=1 Tolerance=0.00000001 MaxIterations=100
+Solve

@@ -1,7 +1,7 @@
-# Feeder source required
+# Feeder models
 
-Place the verified OpenDSS master file and dependencies here. No feeder has been downloaded or fabricated.
+`ieee33/` now contains a balanced OpenDSS conversion of the original Baran–Wu case, without PV. Its original MATPOWER source and license are retained in `ieee33/source/`; `provenance.json` records the source URL, retrieval date, content hash, and modeling assumptions.
 
-Record source URL, author, license, download date, SHA-256 hash, modifications, nominal kV/MVA bases, bus-label mapping, load/line units, switch states, and branch ampacities. The proposal's preliminary 33-bus/32-in-service-branch check is historical source inspection, not validation of this project's future model.
+Follow `../../docs/FEEDER_WALKTHROUGH.md` to regenerate and check it. This is the unmodified base network; PV placement and the project's modified case come later.
 
-Do not infer thermal ratings from impedance. If the source has no ampacities, document an explicit engineering assumption and run sensitivity cases before claiming overload reduction.
+No ampacities are supplied by the reference case. OpenDSS default line ratings must not be treated as verified engineering limits. Zero-sequence impedance is assumed, so this model has not been validated for faults or unbalanced operation.

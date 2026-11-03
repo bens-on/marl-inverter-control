@@ -2,7 +2,7 @@
 
 A research starting point for cooperative control of several PV inverters on a modified 33-bus distribution feeder. The revised question is: **Can decentralized inverter policies trained with a shared feeder-wide objective reduce voltage violations without excessive PV curtailment or branch overloads?**
 
-The October 18 proposal and `proposal_feedback.rtf` are retained unchanged in this directory. The feedback takes precedence for the working design: multi-agent reinforcement learning, centralized training with decentralized execution (CTDE), joint P/Q control, and an OpenDSS-based feeder. This foundation does not contain a trained policy or a validated feeder simulation.
+The October 18 proposal and `proposal_feedback.rtf` are retained unchanged in this directory. The feedback takes precedence for the working design: multi-agent reinforcement learning, centralized training with decentralized execution (CTDE), joint P/Q control, and an OpenDSS-based feeder. A balanced no-PV OpenDSS feeder is now implemented and checked against an independent power-flow calculation. No trained policy is supplied.
 
 ## Start here
 
@@ -19,7 +19,7 @@ The October 18 proposal and `proposal_feedback.rtf` are retained unchanged in th
    jupyter lab notebooks/01_foundation.ipynb
    ```
    Research dependencies are intentionally not version-pinned before an integration smoke test. After validating your environment, capture `python -m pip freeze > requirements-lock.txt` and record the Python and OpenDSS engine versions. Quarto is a separate optional installation for the final report.
-4. Implement and validate the feeder adapter against [the backend contract](docs/FEEDER_CONTRACT.md). Start with a converged no-PV case before training.
+4. Follow [the feeder walkthrough](docs/FEEDER_WALKTHROUGH.md) to regenerate the DSS files and repeat the base-case checks. The full RL backend adapter remains future work.
 
 ## What is ready
 
@@ -32,4 +32,8 @@ The October 18 proposal and `proposal_feedback.rtf` are retained unchanged in th
 
 Positive P and Q represent injection into the feeder. Power is in kW/kvar/kVA; voltage and loading are per-unit. The baseline curve and reward are study choices, not a grid-code compliance claim. Nighttime VAR availability remains a feeder-model decision; the mathematical capability function alone does not encode inverter cut-in/cut-out behavior.
 
-The next concrete milestone is a reproducible OpenDSS solve with three manually controlled PV systems and checked P/Q signs. Train only after that milestone passes.
+The next concrete milestone is adding one manually controlled PV inverter and checking its P/Q signs and voltage response. Expand to multiple inverters before training.
+
+## Single-inverter experiment
+
+After verifying the base feeder, follow [the single-inverter walkthrough](docs/SINGLE_INVERTER_WALKTHROUGH.md). Run `python scripts/check_single_inverter.py` to compare -200, 0, and +200 kvar at fixed 400 kW on bus 18. The script checks delivered power, voltage response, capability, and agreement with the independent reference. The separate `SinglePV.dss` leaves the base model intact.

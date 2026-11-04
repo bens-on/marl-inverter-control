@@ -1,0 +1,37 @@
+{
+  "description": "Coordination-gap witness manifest. Selection is diagnostic, not an operating sample.",
+  "selection": "No scenario passed the coordination gate. Local Volt–VAR or a uniform P/Q setting already meets the band wherever centralized search also meets it.",
+  "examined_candidates": 120,
+  "collection_accepted": false,
+  "selected": [],
+  "rejected_reason": [
+    {
+      "id": "spatial_014",
+      "reason": "Local Volt–VAR already keeps every bus in band."
+    },
+    {
+      "id": "spatial_018",
+      "reason": "Local Volt–VAR already keeps every bus in band. Searched action is uniform Q = -0.5."
+    },
+    {
+      "id": "spatial_026",
+      "reason": "Local Volt–VAR already keeps every bus in band."
+    },
+    {
+      "id": "spatial_032",
+      "reason": "Local Volt–VAR already keeps every bus in band. Searched action is uniform Q = +0.5."
+    },
+    {
+      "id": "spatial_086",
+      "reason": "Local Volt–VAR already keeps every bus in band."
+    },
+    {
+      "id": "low_solar_demand",
+      "reason": "Uniform full +Q and local Volt–VAR both keep every bus in band."
+    },
+    {
+      "id": "high_solar_light_load",
+      "reason": "Uniform full -Q and local Volt–VAR both keep every bus in band. Transfer against low_solar_demand only shows that opposite constants do not swap."
+    }
+  ]
+}

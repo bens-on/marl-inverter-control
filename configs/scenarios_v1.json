@@ -1,0 +1,1957 @@
+{
+  "version": 1,
+  "seed": 20261104,
+  "description": "Synthetic independent snapshots. Core splits share a range but no exact cases; stress holds out a load region. Reserved final is not run by the experiment script.",
+  "splits": {
+    "train": [
+      {
+        "id": "train_000",
+        "load": 1.069019,
+        "solar": 0.965978
+      },
+      {
+        "id": "train_001",
+        "load": 1.006442,
+        "solar": 0.85953
+      },
+      {
+        "id": "train_002",
+        "load": 1.07195,
+        "solar": 0.121508
+      },
+      {
+        "id": "train_003",
+        "load": 0.886848,
+        "solar": 0.804797
+      },
+      {
+        "id": "train_004",
+        "load": 1.072223,
+        "solar": 0.770599
+      },
+      {
+        "id": "train_005",
+        "load": 0.946319,
+        "solar": 0.884885
+      },
+      {
+        "id": "train_006",
+        "load": 0.804413,
+        "solar": 0.050127
+      },
+      {
+        "id": "train_007",
+        "load": 0.921444,
+        "solar": 0.897671
+      },
+      {
+        "id": "train_008",
+        "load": 1.085529,
+        "solar": 0.570267
+      },
+      {
+        "id": "train_009",
+        "load": 1.093905,
+        "solar": 0.132208
+      },
+      {
+        "id": "train_010",
+        "load": 0.856894,
+        "solar": 0.971885
+      },
+      {
+        "id": "train_011",
+        "load": 1.004352,
+        "solar": 0.618081
+      },
+      {
+        "id": "train_012",
+        "load": 1.091096,
+        "solar": 0.365897
+      },
+      {
+        "id": "train_013",
+        "load": 0.834411,
+        "solar": 0.454865
+      },
+      {
+        "id": "train_014",
+        "load": 1.108658,
+        "solar": 0.556885
+      },
+      {
+        "id": "train_015",
+        "load": 0.859595,
+        "solar": 0.251835
+      },
+      {
+        "id": "train_016",
+        "load": 0.962466,
+        "solar": 0.917047
+      },
+      {
+        "id": "train_017",
+        "load": 0.930472,
+        "solar": 0.145937
+      },
+      {
+        "id": "train_018",
+        "load": 0.777287,
+        "solar": 0.086335
+      },
+      {
+        "id": "train_019",
+        "load": 1.081135,
+        "solar": 0.23121
+      },
+      {
+        "id": "train_020",
+        "load": 1.118031,
+        "solar": 0.545612
+      },
+      {
+        "id": "train_021",
+        "load": 0.939044,
+        "solar": 0.716326
+      },
+      {
+        "id": "train_022",
+        "load": 1.077088,
+        "solar": 0.454512
+      },
+      {
+        "id": "train_023",
+        "load": 1.047281,
+        "solar": 0.470632
+      },
+      {
+        "id": "train_024",
+        "load": 0.96452,
+        "solar": 0.931969
+      },
+      {
+        "id": "train_025",
+        "load": 1.125607,
+        "solar": 0.071067
+      },
+      {
+        "id": "train_026",
+        "load": 0.765664,
+        "solar": 0.618407
+      },
+      {
+        "id": "train_027",
+        "load": 1.122624,
+        "solar": 0.604423
+      },
+      {
+        "id": "train_028",
+        "load": 1.180178,
+        "solar": 0.847744
+      },
+      {
+        "id": "train_029",
+        "load": 0.954387,
+        "solar": 0.913267
+      },
+      {
+        "id": "train_030",
+        "load": 1.058389,
+        "solar": 0.157792
+      },
+      {
+        "id": "train_031",
+        "load": 0.855752,
+        "solar": 0.278288
+      },
+      {
+        "id": "train_032",
+        "load": 1.064251,
+        "solar": 0.372666
+      },
+      {
+        "id": "train_033",
+        "load": 1.037453,
+        "solar": 0.418872
+      },
+      {
+        "id": "train_034",
+        "load": 0.754619,
+        "solar": 0.429264
+      },
+      {
+        "id": "train_035",
+        "load": 0.997884,
+        "solar": 0.181346
+      },
+      {
+        "id": "train_036",
+        "load": 0.87043,
+        "solar": 0.435847
+      },
+      {
+        "id": "train_037",
+        "load": 0.79608,
+        "solar": 0.180856
+      },
+      {
+        "id": "train_038",
+        "load": 0.926446,
+        "solar": 0.228725
+      },
+      {
+        "id": "train_039",
+        "load": 1.000814,
+        "solar": 0.168361
+      },
+      {
+        "id": "train_040",
+        "load": 0.944318,
+        "solar": 0.737791
+      },
+      {
+        "id": "train_041",
+        "load": 0.840257,
+        "solar": 0.467233
+      },
+      {
+        "id": "train_042",
+        "load": 1.106652,
+        "solar": 0.740006
+      },
+      {
+        "id": "train_043",
+        "load": 0.859883,
+        "solar": 0.807127
+      },
+      {
+        "id": "train_044",
+        "load": 0.803477,
+        "solar": 0.495901
+      },
+      {
+        "id": "train_045",
+        "load": 0.939797,
+        "solar": 0.645616
+      },
+      {
+        "id": "train_046",
+        "load": 0.79579,
+        "solar": 0.65061
+      },
+      {
+        "id": "train_047",
+        "load": 1.168575,
+        "solar": 0.828219
+      },
+      {
+        "id": "train_048",
+        "load": 0.75222,
+        "solar": 0.220348
+      },
+      {
+        "id": "train_049",
+        "load": 0.903408,
+        "solar": 0.93576
+      },
+      {
+        "id": "train_050",
+        "load": 0.973786,
+        "solar": 0.620428
+      },
+      {
+        "id": "train_051",
+        "load": 0.979586,
+        "solar": 0.625616
+      },
+      {
+        "id": "train_052",
+        "load": 0.86005,
+        "solar": 0.838654
+      },
+      {
+        "id": "train_053",
+        "load": 1.182926,
+        "solar": 0.203363
+      },
+      {
+        "id": "train_054",
+        "load": 1.059015,
+        "solar": 0.49461
+      },
+      {
+        "id": "train_055",
+        "load": 1.039603,
+        "solar": 0.826928
+      },
+      {
+        "id": "train_056",
+        "load": 1.110915,
+        "solar": 0.402223
+      },
+      {
+        "id": "train_057",
+        "load": 1.154798,
+        "solar": 0.753087
+      },
+      {
+        "id": "train_058",
+        "load": 1.082865,
+        "solar": 0.939431
+      },
+      {
+        "id": "train_059",
+        "load": 1.160136,
+        "solar": 0.159851
+      },
+      {
+        "id": "train_060",
+        "load": 0.952371,
+        "solar": 0.389315
+      },
+      {
+        "id": "train_061",
+        "load": 0.893941,
+        "solar": 0.301149
+      },
+      {
+        "id": "train_062",
+        "load": 0.991984,
+        "solar": 0.745035
+      },
+      {
+        "id": "train_063",
+        "load": 0.774494,
+        "solar": 0.983022
+      },
+      {
+        "id": "train_064",
+        "load": 1.131652,
+        "solar": 0.228689
+      },
+      {
+        "id": "train_065",
+        "load": 0.806026,
+        "solar": 0.398256
+      },
+      {
+        "id": "train_066",
+        "load": 1.03384,
+        "solar": 0.823719
+      },
+      {
+        "id": "train_067",
+        "load": 1.020972,
+        "solar": 0.644422
+      },
+      {
+        "id": "train_068",
+        "load": 0.887187,
+        "solar": 0.571018
+      },
+      {
+        "id": "train_069",
+        "load": 1.172508,
+        "solar": 0.091878
+      },
+      {
+        "id": "train_070",
+        "load": 0.898234,
+        "solar": 0.168076
+      },
+      {
+        "id": "train_071",
+        "load": 0.791485,
+        "solar": 0.680549
+      },
+      {
+        "id": "train_072",
+        "load": 1.142381,
+        "solar": 0.867929
+      },
+      {
+        "id": "train_073",
+        "load": 0.838907,
+        "solar": 0.8434
+      },
+      {
+        "id": "train_074",
+        "load": 0.964698,
+        "solar": 0.91018
+      },
+      {
+        "id": "train_075",
+        "load": 0.79623,
+        "solar": 0.35647
+      },
+      {
+        "id": "train_076",
+        "load": 1.187763,
+        "solar": 0.349809
+      },
+      {
+        "id": "train_077",
+        "load": 1.059366,
+        "solar": 0.593887
+      },
+      {
+        "id": "train_078",
+        "load": 1.099123,
+        "solar": 0.713073
+      },
+      {
+        "id": "train_079",
+        "load": 0.990526,
+        "solar": 0.800176
+      },
+      {
+        "id": "train_080",
+        "load": 1.182908,
+        "solar": 0.855379
+      },
+      {
+        "id": "train_081",
+        "load": 1.104925,
+        "solar": 0.691205
+      },
+      {
+        "id": "train_082",
+        "load": 0.905666,
+        "solar": 0.662386
+      },
+      {
+        "id": "train_083",
+        "load": 0.82059,
+        "solar": 0.895684
+      },
+      {
+        "id": "train_084",
+        "load": 0.827637,
+        "solar": 0.240714
+      },
+      {
+        "id": "train_085",
+        "load": 0.769261,
+        "solar": 0.797006
+      },
+      {
+        "id": "train_086",
+        "load": 1.014528,
+        "solar": 0.687015
+      },
+      {
+        "id": "train_087",
+        "load": 1.175067,
+        "solar": 0.339678
+      },
+      {
+        "id": "train_088",
+        "load": 1.175835,
+        "solar": 0.242736
+      },
+      {
+        "id": "train_089",
+        "load": 0.882555,
+        "solar": 0.982662
+      },
+      {
+        "id": "train_090",
+        "load": 0.915671,
+        "solar": 0.685205
+      },
+      {
+        "id": "train_091",
+        "load": 0.882486,
+        "solar": 0.537822
+      },
+      {
+        "id": "train_092",
+        "load": 0.970471,
+        "solar": 0.322195
+      },
+      {
+        "id": "train_093",
+        "load": 0.771525,
+        "solar": 0.307474
+      },
+      {
+        "id": "train_094",
+        "load": 0.77974,
+        "solar": 0.608292
+      },
+      {
+        "id": "train_095",
+        "load": 0.918809,
+        "solar": 0.524182
+      },
+      {
+        "id": "train_096",
+        "load": 0.817345,
+        "solar": 0.128309
+      },
+      {
+        "id": "train_097",
+        "load": 1.198767,
+        "solar": 0.54911
+      },
+      {
+        "id": "train_098",
+        "load": 0.845869,
+        "solar": 0.628189
+      },
+      {
+        "id": "train_099",
+        "load": 0.793135,
+        "solar": 0.562896
+      },
+      {
+        "id": "train_100",
+        "load": 0.900723,
+        "solar": 0.222579
+      },
+      {
+        "id": "train_101",
+        "load": 1.01383,
+        "solar": 0.21726
+      },
+      {
+        "id": "train_102",
+        "load": 0.765426,
+        "solar": 0.702153
+      },
+      {
+        "id": "train_103",
+        "load": 1.011306,
+        "solar": 0.177729
+      },
+      {
+        "id": "train_104",
+        "load": 0.939643,
+        "solar": 0.241223
+      },
+      {
+        "id": "train_105",
+        "load": 0.809054,
+        "solar": 0.300643
+      },
+      {
+        "id": "train_106",
+        "load": 1.185057,
+        "solar": 0.688244
+      },
+      {
+        "id": "train_107",
+        "load": 1.197327,
+        "solar": 0.827365
+      },
+      {
+        "id": "train_108",
+        "load": 1.017212,
+        "solar": 0.537147
+      },
+      {
+        "id": "train_109",
+        "load": 0.943415,
+        "solar": 0.400659
+      },
+      {
+        "id": "train_110",
+        "load": 1.100003,
+        "solar": 0.639446
+      },
+      {
+        "id": "train_111",
+        "load": 0.968544,
+        "solar": 0.890876
+      },
+      {
+        "id": "train_112",
+        "load": 0.85788,
+        "solar": 0.511295
+      },
+      {
+        "id": "train_113",
+        "load": 1.030002,
+        "solar": 0.117236
+      },
+      {
+        "id": "train_114",
+        "load": 0.83164,
+        "solar": 0.29097
+      },
+      {
+        "id": "train_115",
+        "load": 0.987694,
+        "solar": 0.345483
+      },
+      {
+        "id": "train_116",
+        "load": 0.86109,
+        "solar": 0.564632
+      },
+      {
+        "id": "train_117",
+        "load": 0.944779,
+        "solar": 0.150135
+      },
+      {
+        "id": "train_118",
+        "load": 0.977099,
+        "solar": 0.202373
+      },
+      {
+        "id": "train_119",
+        "load": 0.930485,
+        "solar": 0.782622
+      },
+      {
+        "id": "train_120",
+        "load": 1.035781,
+        "solar": 0.186751
+      },
+      {
+        "id": "train_121",
+        "load": 1.108069,
+        "solar": 0.886581
+      },
+      {
+        "id": "train_122",
+        "load": 1.191864,
+        "solar": 0.596916
+      },
+      {
+        "id": "train_123",
+        "load": 1.045475,
+        "solar": 0.171062
+      },
+      {
+        "id": "train_124",
+        "load": 1.15314,
+        "solar": 0.401055
+      },
+      {
+        "id": "train_125",
+        "load": 1.012677,
+        "solar": 0.745665
+      },
+      {
+        "id": "train_126",
+        "load": 1.138349,
+        "solar": 0.498033
+      },
+      {
+        "id": "train_127",
+        "load": 1.116287,
+        "solar": 0.888845
+      },
+      {
+        "id": "train_128",
+        "load": 1.029148,
+        "solar": 0.085962
+      },
+      {
+        "id": "train_129",
+        "load": 1.186358,
+        "solar": 0.976578
+      },
+      {
+        "id": "train_130",
+        "load": 0.962904,
+        "solar": 0.327798
+      },
+      {
+        "id": "train_131",
+        "load": 0.987966,
+        "solar": 0.339308
+      },
+      {
+        "id": "train_132",
+        "load": 0.994998,
+        "solar": 0.420959
+      },
+      {
+        "id": "train_133",
+        "load": 0.834368,
+        "solar": 0.89325
+      },
+      {
+        "id": "train_134",
+        "load": 0.84933,
+        "solar": 0.856846
+      },
+      {
+        "id": "train_135",
+        "load": 1.098244,
+        "solar": 0.109145
+      },
+      {
+        "id": "train_136",
+        "load": 0.982483,
+        "solar": 0.485019
+      },
+      {
+        "id": "train_137",
+        "load": 1.198678,
+        "solar": 0.242548
+      },
+      {
+        "id": "train_138",
+        "load": 1.077086,
+        "solar": 0.675365
+      },
+      {
+        "id": "train_139",
+        "load": 0.879307,
+        "solar": 0.825288
+      },
+      {
+        "id": "train_140",
+        "load": 1.103663,
+        "solar": 0.996983
+      },
+      {
+        "id": "train_141",
+        "load": 1.023994,
+        "solar": 0.201669
+      },
+      {
+        "id": "train_142",
+        "load": 0.801894,
+        "solar": 0.361117
+      },
+      {
+        "id": "train_143",
+        "load": 0.860948,
+        "solar": 0.071625
+      },
+      {
+        "id": "train_144",
+        "load": 1.130169,
+        "solar": 0.152579
+      },
+      {
+        "id": "train_145",
+        "load": 0.871963,
+        "solar": 0.426312
+      },
+      {
+        "id": "train_146",
+        "load": 1.128158,
+        "solar": 0.531638
+      },
+      {
+        "id": "train_147",
+        "load": 1.13744,
+        "solar": 0.198153
+      },
+      {
+        "id": "train_148",
+        "load": 0.893357,
+        "solar": 0.942866
+      },
+      {
+        "id": "train_149",
+        "load": 0.755044,
+        "solar": 0.53515
+      },
+      {
+        "id": "train_150",
+        "load": 0.804452,
+        "solar": 0.792442
+      },
+      {
+        "id": "train_151",
+        "load": 0.941987,
+        "solar": 0.367263
+      },
+      {
+        "id": "train_152",
+        "load": 1.039909,
+        "solar": 0.836591
+      },
+      {
+        "id": "train_153",
+        "load": 0.892763,
+        "solar": 0.080894
+      },
+      {
+        "id": "train_154",
+        "load": 0.9585,
+        "solar": 0.361662
+      },
+      {
+        "id": "train_155",
+        "load": 0.836764,
+        "solar": 0.804802
+      },
+      {
+        "id": "train_156",
+        "load": 0.956709,
+        "solar": 0.708472
+      },
+      {
+        "id": "train_157",
+        "load": 0.939165,
+        "solar": 0.725655
+      },
+      {
+        "id": "train_158",
+        "load": 1.187111,
+        "solar": 0.900939
+      },
+      {
+        "id": "train_159",
+        "load": 0.987268,
+        "solar": 0.109392
+      },
+      {
+        "id": "train_160",
+        "load": 0.842733,
+        "solar": 0.217722
+      },
+      {
+        "id": "train_161",
+        "load": 1.102713,
+        "solar": 0.886149
+      },
+      {
+        "id": "train_162",
+        "load": 0.978924,
+        "solar": 0.967557
+      },
+      {
+        "id": "train_163",
+        "load": 0.794989,
+        "solar": 0.175202
+      },
+      {
+        "id": "train_164",
+        "load": 0.842462,
+        "solar": 0.291678
+      },
+      {
+        "id": "train_165",
+        "load": 0.780508,
+        "solar": 0.312124
+      },
+      {
+        "id": "train_166",
+        "load": 0.979536,
+        "solar": 0.962592
+      },
+      {
+        "id": "train_167",
+        "load": 1.027315,
+        "solar": 0.07598
+      },
+      {
+        "id": "train_168",
+        "load": 1.154062,
+        "solar": 0.750897
+      },
+      {
+        "id": "train_169",
+        "load": 1.040818,
+        "solar": 0.691599
+      },
+      {
+        "id": "train_170",
+        "load": 1.15673,
+        "solar": 0.306751
+      },
+      {
+        "id": "train_171",
+        "load": 1.194536,
+        "solar": 0.583528
+      },
+      {
+        "id": "train_172",
+        "load": 1.069986,
+        "solar": 0.499762
+      },
+      {
+        "id": "train_173",
+        "load": 1.053404,
+        "solar": 0.712161
+      },
+      {
+        "id": "train_174",
+        "load": 0.841822,
+        "solar": 0.390686
+      },
+      {
+        "id": "train_175",
+        "load": 1.063209,
+        "solar": 0.903901
+      },
+      {
+        "id": "train_176",
+        "load": 0.795374,
+        "solar": 0.860491
+      },
+      {
+        "id": "train_177",
+        "load": 1.024527,
+        "solar": 0.157042
+      },
+      {
+        "id": "train_178",
+        "load": 0.768206,
+        "solar": 0.141849
+      },
+      {
+        "id": "train_179",
+        "load": 1.002367,
+        "solar": 0.412764
+      },
+      {
+        "id": "train_180",
+        "load": 1.051087,
+        "solar": 0.677571
+      },
+      {
+        "id": "train_181",
+        "load": 1.04306,
+        "solar": 0.22766
+      },
+      {
+        "id": "train_182",
+        "load": 1.035327,
+        "solar": 0.190542
+      },
+      {
+        "id": "train_183",
+        "load": 0.767171,
+        "solar": 0.602498
+      },
+      {
+        "id": "train_184",
+        "load": 0.965308,
+        "solar": 0.480845
+      },
+      {
+        "id": "train_185",
+        "load": 0.890198,
+        "solar": 0.065762
+      },
+      {
+        "id": "train_186",
+        "load": 0.914773,
+        "solar": 0.097292
+      },
+      {
+        "id": "train_187",
+        "load": 1.195622,
+        "solar": 0.588574
+      },
+      {
+        "id": "train_188",
+        "load": 0.997826,
+        "solar": 0.884613
+      },
+      {
+        "id": "train_189",
+        "load": 1.139432,
+        "solar": 0.735071
+      },
+      {
+        "id": "train_190",
+        "load": 1.189232,
+        "solar": 0.940413
+      },
+      {
+        "id": "train_191",
+        "load": 1.021652,
+        "solar": 0.873297
+      },
+      {
+        "id": "train_192",
+        "load": 1.039033,
+        "solar": 0.223161
+      },
+      {
+        "id": "train_193",
+        "load": 0.829171,
+        "solar": 0.969378
+      },
+      {
+        "id": "train_194",
+        "load": 1.182702,
+        "solar": 0.821572
+      },
+      {
+        "id": "train_195",
+        "load": 0.836211,
+        "solar": 0.888455
+      },
+      {
+        "id": "train_196",
+        "load": 0.976628,
+        "solar": 0.106345
+      },
+      {
+        "id": "train_197",
+        "load": 0.952828,
+        "solar": 0.98049
+      },
+      {
+        "id": "train_198",
+        "load": 0.901123,
+        "solar": 0.066291
+      },
+      {
+        "id": "train_199",
+        "load": 0.815022,
+        "solar": 0.929749
+      },
+      {
+        "id": "train_200",
+        "load": 1.19787,
+        "solar": 0.950623
+      },
+      {
+        "id": "train_201",
+        "load": 0.918097,
+        "solar": 0.254754
+      },
+      {
+        "id": "train_202",
+        "load": 1.115032,
+        "solar": 0.13801
+      },
+      {
+        "id": "train_203",
+        "load": 1.183759,
+        "solar": 0.873994
+      },
+      {
+        "id": "train_204",
+        "load": 0.851658,
+        "solar": 0.67548
+      },
+      {
+        "id": "train_205",
+        "load": 0.888713,
+        "solar": 0.154818
+      },
+      {
+        "id": "train_206",
+        "load": 0.951353,
+        "solar": 0.561397
+      },
+      {
+        "id": "train_207",
+        "load": 1.113906,
+        "solar": 0.278844
+      },
+      {
+        "id": "train_208",
+        "load": 1.120258,
+        "solar": 0.372316
+      },
+      {
+        "id": "train_209",
+        "load": 0.908728,
+        "solar": 0.47265
+      },
+      {
+        "id": "train_210",
+        "load": 1.183653,
+        "solar": 0.226472
+      },
+      {
+        "id": "train_211",
+        "load": 0.751125,
+        "solar": 0.313764
+      },
+      {
+        "id": "train_212",
+        "load": 1.131877,
+        "solar": 0.087431
+      },
+      {
+        "id": "train_213",
+        "load": 0.943204,
+        "solar": 0.739543
+      },
+      {
+        "id": "train_214",
+        "load": 0.843514,
+        "solar": 0.877573
+      },
+      {
+        "id": "train_215",
+        "load": 0.995338,
+        "solar": 0.768856
+      },
+      {
+        "id": "train_216",
+        "load": 1.195334,
+        "solar": 0.126616
+      },
+      {
+        "id": "train_217",
+        "load": 1.104257,
+        "solar": 0.633666
+      },
+      {
+        "id": "train_218",
+        "load": 0.906097,
+        "solar": 0.930406
+      },
+      {
+        "id": "train_219",
+        "load": 0.861324,
+        "solar": 0.929646
+      },
+      {
+        "id": "train_220",
+        "load": 0.809655,
+        "solar": 0.950241
+      },
+      {
+        "id": "train_221",
+        "load": 0.921177,
+        "solar": 0.469176
+      },
+      {
+        "id": "train_222",
+        "load": 1.128069,
+        "solar": 0.050578
+      },
+      {
+        "id": "train_223",
+        "load": 1.070074,
+        "solar": 0.321372
+      },
+      {
+        "id": "train_224",
+        "load": 0.985847,
+        "solar": 0.430338
+      },
+      {
+        "id": "train_225",
+        "load": 1.185626,
+        "solar": 0.255042
+      },
+      {
+        "id": "train_226",
+        "load": 1.055874,
+        "solar": 0.151291
+      },
+      {
+        "id": "train_227",
+        "load": 1.08097,
+        "solar": 0.833471
+      },
+      {
+        "id": "train_228",
+        "load": 1.022092,
+        "solar": 0.773946
+      },
+      {
+        "id": "train_229",
+        "load": 0.893679,
+        "solar": 0.761774
+      },
+      {
+        "id": "train_230",
+        "load": 0.901342,
+        "solar": 0.765301
+      },
+      {
+        "id": "train_231",
+        "load": 1.022754,
+        "solar": 0.761892
+      },
+      {
+        "id": "train_232",
+        "load": 0.794976,
+        "solar": 0.109696
+      },
+      {
+        "id": "train_233",
+        "load": 0.804489,
+        "solar": 0.736619
+      },
+      {
+        "id": "train_234",
+        "load": 0.961699,
+        "solar": 0.52244
+      },
+      {
+        "id": "train_235",
+        "load": 1.110864,
+        "solar": 0.183723
+      },
+      {
+        "id": "train_236",
+        "load": 0.829221,
+        "solar": 0.19859
+      },
+      {
+        "id": "train_237",
+        "load": 0.999051,
+        "solar": 0.412665
+      },
+      {
+        "id": "train_238",
+        "load": 0.79986,
+        "solar": 0.446002
+      },
+      {
+        "id": "train_239",
+        "load": 1.107484,
+        "solar": 0.128717
+      },
+      {
+        "id": "train_240",
+        "load": 1.007142,
+        "solar": 0.700661
+      },
+      {
+        "id": "train_241",
+        "load": 1.128801,
+        "solar": 0.161346
+      },
+      {
+        "id": "train_242",
+        "load": 1.145413,
+        "solar": 0.273134
+      },
+      {
+        "id": "train_243",
+        "load": 1.066312,
+        "solar": 0.992208
+      },
+      {
+        "id": "train_244",
+        "load": 0.817103,
+        "solar": 0.47435
+      },
+      {
+        "id": "train_245",
+        "load": 0.83149,
+        "solar": 0.756356
+      },
+      {
+        "id": "train_246",
+        "load": 0.855186,
+        "solar": 0.796289
+      },
+      {
+        "id": "train_247",
+        "load": 1.128069,
+        "solar": 0.744651
+      },
+      {
+        "id": "train_248",
+        "load": 1.172139,
+        "solar": 0.338984
+      },
+      {
+        "id": "train_249",
+        "load": 0.959346,
+        "solar": 0.713933
+      },
+      {
+        "id": "train_250",
+        "load": 1.091895,
+        "solar": 0.172358
+      },
+      {
+        "id": "train_251",
+        "load": 1.034405,
+        "solar": 0.417171
+      },
+      {
+        "id": "train_252",
+        "load": 1.037659,
+        "solar": 0.336919
+      },
+      {
+        "id": "train_253",
+        "load": 1.046627,
+        "solar": 0.056277
+      },
+      {
+        "id": "train_254",
+        "load": 0.78157,
+        "solar": 0.599733
+      },
+      {
+        "id": "train_255",
+        "load": 1.074862,
+        "solar": 0.658391
+      }
+    ],
+    "validation": [
+      {
+        "id": "validation_000",
+        "load": 0.836683,
+        "solar": 0.925286
+      },
+      {
+        "id": "validation_001",
+        "load": 0.768214,
+        "solar": 0.139072
+      },
+      {
+        "id": "validation_002",
+        "load": 1.091401,
+        "solar": 0.268287
+      },
+      {
+        "id": "validation_003",
+        "load": 0.797449,
+        "solar": 0.440993
+      },
+      {
+        "id": "validation_004",
+        "load": 1.082839,
+        "solar": 0.993084
+      },
+      {
+        "id": "validation_005",
+        "load": 0.976094,
+        "solar": 0.990356
+      },
+      {
+        "id": "validation_006",
+        "load": 0.938804,
+        "solar": 0.115887
+      },
+      {
+        "id": "validation_007",
+        "load": 1.18351,
+        "solar": 0.404116
+      },
+      {
+        "id": "validation_008",
+        "load": 0.785062,
+        "solar": 0.188882
+      },
+      {
+        "id": "validation_009",
+        "load": 1.18541,
+        "solar": 0.893195
+      },
+      {
+        "id": "validation_010",
+        "load": 0.935173,
+        "solar": 0.743875
+      },
+      {
+        "id": "validation_011",
+        "load": 0.915562,
+        "solar": 0.090494
+      },
+      {
+        "id": "validation_012",
+        "load": 1.046318,
+        "solar": 0.808721
+      },
+      {
+        "id": "validation_013",
+        "load": 1.127784,
+        "solar": 0.503726
+      },
+      {
+        "id": "validation_014",
+        "load": 1.178353,
+        "solar": 0.42087
+      },
+      {
+        "id": "validation_015",
+        "load": 0.897557,
+        "solar": 0.058731
+      },
+      {
+        "id": "validation_016",
+        "load": 1.137118,
+        "solar": 0.443801
+      },
+      {
+        "id": "validation_017",
+        "load": 1.005732,
+        "solar": 0.762011
+      },
+      {
+        "id": "validation_018",
+        "load": 0.931032,
+        "solar": 0.23635
+      },
+      {
+        "id": "validation_019",
+        "load": 1.040969,
+        "solar": 0.06916
+      },
+      {
+        "id": "validation_020",
+        "load": 0.945575,
+        "solar": 0.118039
+      },
+      {
+        "id": "validation_021",
+        "load": 1.011962,
+        "solar": 0.635234
+      },
+      {
+        "id": "validation_022",
+        "load": 1.129562,
+        "solar": 0.178953
+      },
+      {
+        "id": "validation_023",
+        "load": 1.042357,
+        "solar": 0.371321
+      }
+    ],
+    "core_evaluation": [
+      {
+        "id": "core_evaluation_000",
+        "load": 1.091028,
+        "solar": 0.361854
+      },
+      {
+        "id": "core_evaluation_001",
+        "load": 1.106588,
+        "solar": 0.624798
+      },
+      {
+        "id": "core_evaluation_002",
+        "load": 1.058965,
+        "solar": 0.982488
+      },
+      {
+        "id": "core_evaluation_003",
+        "load": 0.788307,
+        "solar": 0.375378
+      },
+      {
+        "id": "core_evaluation_004",
+        "load": 0.883022,
+        "solar": 0.817049
+      },
+      {
+        "id": "core_evaluation_005",
+        "load": 0.829549,
+        "solar": 0.378979
+      },
+      {
+        "id": "core_evaluation_006",
+        "load": 0.890324,
+        "solar": 0.66125
+      },
+      {
+        "id": "core_evaluation_007",
+        "load": 0.891765,
+        "solar": 0.284076
+      },
+      {
+        "id": "core_evaluation_008",
+        "load": 0.980116,
+        "solar": 0.724945
+      },
+      {
+        "id": "core_evaluation_009",
+        "load": 0.867098,
+        "solar": 0.30341
+      },
+      {
+        "id": "core_evaluation_010",
+        "load": 1.043663,
+        "solar": 0.077064
+      },
+      {
+        "id": "core_evaluation_011",
+        "load": 1.049099,
+        "solar": 0.871683
+      },
+      {
+        "id": "core_evaluation_012",
+        "load": 1.166086,
+        "solar": 0.285869
+      },
+      {
+        "id": "core_evaluation_013",
+        "load": 1.147103,
+        "solar": 0.282402
+      },
+      {
+        "id": "core_evaluation_014",
+        "load": 0.850898,
+        "solar": 0.156956
+      },
+      {
+        "id": "core_evaluation_015",
+        "load": 1.026842,
+        "solar": 0.956405
+      },
+      {
+        "id": "core_evaluation_016",
+        "load": 0.874604,
+        "solar": 0.403512
+      },
+      {
+        "id": "core_evaluation_017",
+        "load": 0.903679,
+        "solar": 0.420138
+      },
+      {
+        "id": "core_evaluation_018",
+        "load": 1.195459,
+        "solar": 0.901434
+      },
+      {
+        "id": "core_evaluation_019",
+        "load": 1.012358,
+        "solar": 0.387954
+      },
+      {
+        "id": "core_evaluation_020",
+        "load": 1.059238,
+        "solar": 0.422164
+      },
+      {
+        "id": "core_evaluation_021",
+        "load": 0.978288,
+        "solar": 0.570331
+      },
+      {
+        "id": "core_evaluation_022",
+        "load": 0.775523,
+        "solar": 0.512612
+      },
+      {
+        "id": "core_evaluation_023",
+        "load": 0.977198,
+        "solar": 0.319802
+      },
+      {
+        "id": "core_evaluation_024",
+        "load": 0.913602,
+        "solar": 0.611092
+      },
+      {
+        "id": "core_evaluation_025",
+        "load": 1.188139,
+        "solar": 0.874873
+      },
+      {
+        "id": "core_evaluation_026",
+        "load": 0.758814,
+        "solar": 0.163185
+      },
+      {
+        "id": "core_evaluation_027",
+        "load": 0.773054,
+        "solar": 0.638956
+      },
+      {
+        "id": "core_evaluation_028",
+        "load": 0.841743,
+        "solar": 0.816202
+      },
+      {
+        "id": "core_evaluation_029",
+        "load": 1.120605,
+        "solar": 0.915547
+      },
+      {
+        "id": "core_evaluation_030",
+        "load": 0.901062,
+        "solar": 0.902784
+      },
+      {
+        "id": "core_evaluation_031",
+        "load": 0.788614,
+        "solar": 0.146791
+      },
+      {
+        "id": "core_evaluation_032",
+        "load": 0.805873,
+        "solar": 0.366119
+      },
+      {
+        "id": "core_evaluation_033",
+        "load": 1.13602,
+        "solar": 0.604889
+      },
+      {
+        "id": "core_evaluation_034",
+        "load": 0.860592,
+        "solar": 0.213563
+      },
+      {
+        "id": "core_evaluation_035",
+        "load": 1.108186,
+        "solar": 0.876374
+      }
+    ],
+    "stress_evaluation": [
+      {
+        "id": "stress_evaluation_000",
+        "load": 1.446775,
+        "solar": 0.779304
+      },
+      {
+        "id": "stress_evaluation_001",
+        "load": 1.491943,
+        "solar": 0.554729
+      },
+      {
+        "id": "stress_evaluation_002",
+        "load": 1.498363,
+        "solar": 0.440118
+      },
+      {
+        "id": "stress_evaluation_003",
+        "load": 1.403152,
+        "solar": 0.816065
+      },
+      {
+        "id": "stress_evaluation_004",
+        "load": 1.35747,
+        "solar": 0.904094
+      },
+      {
+        "id": "stress_evaluation_005",
+        "load": 1.471916,
+        "solar": 0.976645
+      },
+      {
+        "id": "stress_evaluation_006",
+        "load": 1.409946,
+        "solar": 0.584037
+      },
+      {
+        "id": "stress_evaluation_007",
+        "load": 1.453493,
+        "solar": 0.956335
+      },
+      {
+        "id": "stress_evaluation_008",
+        "load": 1.40782,
+        "solar": 0.714933
+      },
+      {
+        "id": "stress_evaluation_009",
+        "load": 1.443357,
+        "solar": 0.689947
+      },
+      {
+        "id": "stress_evaluation_010",
+        "load": 1.455943,
+        "solar": 0.068789
+      },
+      {
+        "id": "stress_evaluation_011",
+        "load": 1.471634,
+        "solar": 0.582288
+      },
+      {
+        "id": "stress_evaluation_012",
+        "load": 1.421864,
+        "solar": 0.095798
+      },
+      {
+        "id": "stress_evaluation_013",
+        "load": 1.455423,
+        "solar": 0.43701
+      },
+      {
+        "id": "stress_evaluation_014",
+        "load": 1.482271,
+        "solar": 0.984038
+      },
+      {
+        "id": "stress_evaluation_015",
+        "load": 1.374838,
+        "solar": 0.702192
+      },
+      {
+        "id": "stress_evaluation_016",
+        "load": 1.432491,
+        "solar": 0.620851
+      },
+      {
+        "id": "stress_evaluation_017",
+        "load": 1.354368,
+        "solar": 0.598512
+      },
+      {
+        "id": "stress_evaluation_018",
+        "load": 1.39537,
+        "solar": 0.532572
+      },
+      {
+        "id": "stress_evaluation_019",
+        "load": 1.358826,
+        "solar": 0.32242
+      },
+      {
+        "id": "stress_evaluation_020",
+        "load": 1.451737,
+        "solar": 0.922069
+      },
+      {
+        "id": "stress_evaluation_021",
+        "load": 1.41622,
+        "solar": 0.113548
+      },
+      {
+        "id": "stress_evaluation_022",
+        "load": 1.481705,
+        "solar": 0.709311
+      },
+      {
+        "id": "stress_evaluation_023",
+        "load": 1.443835,
+        "solar": 0.357232
+      }
+    ],
+    "reserved_final": [
+      {
+        "id": "reserved_final_000",
+        "load": 0.839736,
+        "solar": 0.652095
+      },
+      {
+        "id": "reserved_final_001",
+        "load": 0.859975,
+        "solar": 0.569981
+      },
+      {
+        "id": "reserved_final_002",
+        "load": 1.274823,
+        "solar": 0.251458
+      },
+      {
+        "id": "reserved_final_003",
+        "load": 0.855992,
+        "solar": 0.187354
+      },
+      {
+        "id": "reserved_final_004",
+        "load": 1.125605,
+        "solar": 0.794866
+      },
+      {
+        "id": "reserved_final_005",
+        "load": 1.026124,
+        "solar": 0.910709
+      },
+      {
+        "id": "reserved_final_006",
+        "load": 0.954696,
+        "solar": 0.481604
+      },
+      {
+        "id": "reserved_final_007",
+        "load": 0.872805,
+        "solar": 0.581193
+      },
+      {
+        "id": "reserved_final_008",
+        "load": 1.198897,
+        "solar": 0.10189
+      },
+      {
+        "id": "reserved_final_009",
+        "load": 1.452886,
+        "solar": 0.728598
+      },
+      {
+        "id": "reserved_final_010",
+        "load": 1.46711,
+        "solar": 0.39674
+      },
+      {
+        "id": "reserved_final_011",
+        "load": 0.920506,
+        "solar": 0.246814
+      },
+      {
+        "id": "reserved_final_012",
+        "load": 1.203916,
+        "solar": 0.551838
+      },
+      {
+        "id": "reserved_final_013",
+        "load": 1.234353,
+        "solar": 0.878126
+      },
+      {
+        "id": "reserved_final_014",
+        "load": 1.271428,
+        "solar": 0.909556
+      },
+      {
+        "id": "reserved_final_015",
+        "load": 1.183648,
+        "solar": 0.648719
+      },
+      {
+        "id": "reserved_final_016",
+        "load": 0.978989,
+        "solar": 0.87744
+      },
+      {
+        "id": "reserved_final_017",
+        "load": 0.905437,
+        "solar": 0.323404
+      },
+      {
+        "id": "reserved_final_018",
+        "load": 1.409318,
+        "solar": 0.503353
+      },
+      {
+        "id": "reserved_final_019",
+        "load": 0.936937,
+        "solar": 0.988882
+      },
+      {
+        "id": "reserved_final_020",
+        "load": 1.308716,
+        "solar": 0.209351
+      },
+      {
+        "id": "reserved_final_021",
+        "load": 1.451876,
+        "solar": 0.960955
+      },
+      {
+        "id": "reserved_final_022",
+        "load": 0.946209,
+        "solar": 0.239614
+      },
+      {
+        "id": "reserved_final_023",
+        "load": 0.853392,
+        "solar": 0.23183
+      },
+      {
+        "id": "reserved_final_024",
+        "load": 0.781761,
+        "solar": 0.4265
+      },
+      {
+        "id": "reserved_final_025",
+        "load": 0.949335,
+        "solar": 0.227392
+      },
+      {
+        "id": "reserved_final_026",
+        "load": 1.188754,
+        "solar": 0.122841
+      },
+      {
+        "id": "reserved_final_027",
+        "load": 1.059465,
+        "solar": 0.478846
+      },
+      {
+        "id": "reserved_final_028",
+        "load": 1.498017,
+        "solar": 0.475212
+      },
+      {
+        "id": "reserved_final_029",
+        "load": 1.478547,
+        "solar": 0.568905
+      },
+      {
+        "id": "reserved_final_030",
+        "load": 1.229679,
+        "solar": 0.670542
+      },
+      {
+        "id": "reserved_final_031",
+        "load": 0.789283,
+        "solar": 0.16395
+      },
+      {
+        "id": "reserved_final_032",
+        "load": 1.355095,
+        "solar": 0.627311
+      },
+      {
+        "id": "reserved_final_033",
+        "load": 1.456205,
+        "solar": 0.920777
+      },
+      {
+        "id": "reserved_final_034",
+        "load": 1.378121,
+        "solar": 0.961002
+      },
+      {
+        "id": "reserved_final_035",
+        "load": 0.968634,
+        "solar": 0.794069
+      },
+      {
+        "id": "reserved_final_036",
+        "load": 1.464647,
+        "solar": 0.435942
+      },
+      {
+        "id": "reserved_final_037",
+        "load": 1.361779,
+        "solar": 0.459085
+      },
+      {
+        "id": "reserved_final_038",
+        "load": 0.945584,
+        "solar": 0.213963
+      },
+      {
+        "id": "reserved_final_039",
+        "load": 1.262139,
+        "solar": 0.203539
+      },
+      {
+        "id": "reserved_final_040",
+        "load": 1.133617,
+        "solar": 0.336289
+      },
+      {
+        "id": "reserved_final_041",
+        "load": 0.977907,
+        "solar": 0.808869
+      },
+      {
+        "id": "reserved_final_042",
+        "load": 1.162322,
+        "solar": 0.457783
+      },
+      {
+        "id": "reserved_final_043",
+        "load": 1.379747,
+        "solar": 0.0656
+      },
+      {
+        "id": "reserved_final_044",
+        "load": 1.322017,
+        "solar": 0.51874
+      },
+      {
+        "id": "reserved_final_045",
+        "load": 0.890915,
+        "solar": 0.966037
+      },
+      {
+        "id": "reserved_final_046",
+        "load": 0.753899,
+        "solar": 0.47206
+      },
+      {
+        "id": "reserved_final_047",
+        "load": 1.120759,
+        "solar": 0.655492
+      }
+    ]
+  }
+}

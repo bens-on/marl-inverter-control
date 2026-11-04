@@ -41,3 +41,7 @@ After verifying the base feeder, follow [the single-inverter walkthrough](docs/S
 ## Three-agent learning prototype
 
 See [the CTDE walkthrough](docs/MARL_START.md) for training, held-out evaluation, checkpoints, and the interactive `02_three_agents.ipynb` notebook. This is a working one-step centralized-baseline policy-gradient experiment; temporal control and a full research evaluation remain future work.
+
+## Reproducible learning evaluation
+
+Use `python scripts/run_experiment.py --updates 200` for the [versioned scenario and multi-seed workflow](docs/EXPERIMENT_V1.md). It selects checkpoints using validation only, compares core and stress scenarios separately, and retains an unused final scenario set. The earlier trained policy is preserved.

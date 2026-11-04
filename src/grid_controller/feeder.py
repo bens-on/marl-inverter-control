@@ -86,14 +86,16 @@ Solve
     return destination/'Master.dss'
 
 
-def reference_flow(buses, branches, multiplier=1.0):
-    """Independent balanced backward/forward sweep with ideal 1 pu slack."""
+def reference_flow(buses, branches, multiplier=1.0, slack_pu=1.0):
+    """Independent balanced sweep with an ideal specified slack voltage."""
+    if not np.isfinite(slack_pu) or slack_pu <= 0:
+        raise ValueError("Slack voltage must be positive and finite")
     if not np.isfinite(multiplier) or multiplier < 0:
         raise ValueError('Load multiplier must be finite and nonnegative')
     order = tree(branches)
     base_v = 12660 / np.sqrt(3)
     s = (buses[:, 2]+1j*buses[:, 3])*1000/3*multiplier
-    v = np.full(33, complex(base_v))
+    v = np.full(33, complex(base_v*slack_pu))
     for _ in range(1000):
         currents = np.conj(s/v)
         branch_i = {}
@@ -101,7 +103,7 @@ def reference_flow(buses, branches, multiplier=1.0):
             branch_i[b] = currents[b-1]
             currents[a-1] += currents[b-1]
         new = v.copy()
-        new[0] = base_v
+        new[0] = base_v*slack_pu
         for a, b, z in order:
             new[b-1] = new[a-1]-z*branch_i[b]
         if np.max(abs(new-v)) < 1e-8:

@@ -1,0 +1,25 @@
+{
+  "source": "rachana/12housenew.dss",
+  "supplier": "Rachana Subedi",
+  "imported_date": "2026-11-23",
+  "sha256": "0b2b192666878f0582313e0915d261fd0abcb4a7e047e12b7de6039b7d0de84c",
+  "network_citation": "Tonkoski, Lopes, El-Fouly (2011), Coordinated Active Power Curtailment of Grid Connected PV Inverters for Overvoltage Prevention, DOI 10.1109/TSTE.2010.2098483",
+  "reference_paper": "Suvedi et al. (2025), Grid Support Capacity Estimation of DERs using Spatiotemporally Downscaled Solar Irradiance; supplied manuscript",
+  "permission": "Provided for course use with network citation; public redistribution permission not established",
+  "profiles_included": false,
+  "original_preserved_byte_for_byte": true,
+  "papers": [
+    {
+      "filename": "rachana/Coordinated Active Power Curtailment of Grid.pdf",
+      "sha256": "1841df0826ce836a1daf85c5c8dc599e096fd7140720a6c5f545412fb2913ce7"
+    },
+    {
+      "filename": "rachana/NAPS_2025___Grid_Support_Functions.pdf",
+      "sha256": "b5ef88cc1fc90d8c76e26aa9dbf03e3384b2ddacc9000c9e9b54522e07cc2edb"
+    },
+    {
+      "filename": "rachana/1547-2018 IEEE Standard for Interconnection and Interoperability of Distributed Energy Resources with Associated Electric Power Systems Interfaces.pdf",
+      "sha256": "d2a50a2196857bdc8aada0799d38a7214e33675609f6323d571dd426789ad730"
+    }
+  ]
+}

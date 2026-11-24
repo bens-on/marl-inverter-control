@@ -8,3 +8,6 @@ results/*
 !results/.gitkeep
 models/*
 !models/README.md
+
+# Locally supplied papers; model copy and hashes are tracked separately.
+rachana/

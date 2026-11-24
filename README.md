@@ -1,10 +1,15 @@
 # Grid Controller
 
-## Current status — November 23, 2026
+## Current status — iteration 2
 
-The 33-bus method is checkpointed as a preliminary study with known issues. See the [closeout](Project%20Status/03_Pivot/IEEE33_Closeout.md) and [saved evidence summary](Project%20Status/03_Pivot/IEEE33_Evidence_Snapshot.json). The next implementation follows the [12-house iteration plan](Project%20Status/03_Pivot/LV_Iteration_2_Plan.md), informed by Rachana's resource response. The actual attachments still need to be imported and inspected.
+The supplied 12-house LV feeder is now imported and executable. See [implementation status](docs/LV12_IMPLEMENTATION.md) for native-control issues, the explicit line-to-line monitoring variant, diagnostic results, and remaining validation steps.
 
-The thermal diagnostic currently changes the active circuit on first use; historical demo current/loss outputs need regeneration after repair. Earlier coordination conclusions overstate the audit because its screening margin differs from strict feasibility. The sections below describe historical development stages and are not the current execution plan.
+```sh
+.venv/bin/python scripts/run_lv12_baselines.py
+.venv/bin/python -m unittest tests.test_lv12 -v
+```
+
+The [33-bus closeout](Project%20Status/03_Pivot/IEEE33_Closeout.md) preserves the preliminary study. Its thermal-state bug is now fixed, but old reports/checkpoints remain historical. The [iteration plan](Project%20Status/03_Pivot/LV_Iteration_2_Plan.md) records the original sequence; its attachment-pending status has been superseded by the implementation status above. The sections below describe earlier development stages.
 
 A research starting point for cooperative control of several PV inverters on a modified 33-bus distribution feeder. The revised question is: **Can decentralized inverter policies trained with a shared feeder-wide objective reduce voltage violations without excessive PV curtailment or branch overloads?**
 

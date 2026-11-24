@@ -1,0 +1,207 @@
+Clear
+
+! CIRCUIT
+
+New Circuit.Tonkoski2011
+~ basekv=14.4
+~ pu=1.0
+~ phases=1
+~ bus1=MVbus.1
+~ angle=0
+
+
+! TRANSFORMER: 2-winding center-tap 14.4kV / 120V-0-120
+
+New Transformer.XFM1
+~ phases=1
+~ windings=2
+~ buses=[MVbus.1 sourcebus.1.2]
+~ kVs=[14.4 0.24]
+~ kVAs=[75 75]
+~ %Rs=[0.6 1.2]
+~ Xhl=4.5
+~ %noloadloss=0.2
+~ taps=[1.0 1.02]
+
+! 14.4kV primary; 0.41569kV = 0.24kV × v3 (L-L base scaled for delta-connected elements so InvControl reads correct pu voltage)
+
+Set voltagebases=[14.4 0.41569]  
+CalcVoltageBases
+
+
+! LINE CODES (nphases=2 for 240V L-L system)
+
+New LineCode.backbone
+~ nphases=2
+~ R1=0.346
+~ X1=0.09047
+~ C1=0.072
+~ units=km
+
+New LineCode.dropline
+~ nphases=2
+~ R1=0.549
+~ X1=0.08670
+~ C1=0.055
+~ units=km
+
+
+! BACKBONE LINES (5 x 20m)
+
+New Line.BB1 phases=2 bus1=sourcebus.1.2 bus2=B1.1.2 linecode=backbone length=0.02 units=km
+New Line.BB2 phases=2 bus1=B1.1.2        bus2=B2.1.2 linecode=backbone length=0.02 units=km
+New Line.BB3 phases=2 bus1=B2.1.2        bus2=B3.1.2 linecode=backbone length=0.02 units=km
+New Line.BB4 phases=2 bus1=B3.1.2        bus2=B4.1.2 linecode=backbone length=0.02 units=km
+New Line.BB5 phases=2 bus1=B4.1.2        bus2=B5.1.2 linecode=backbone length=0.02 units=km
+
+
+! SERVICE DROP LINES (12 x 20m)
+
+New Line.Drop_H1  phases=2 bus1=sourcebus.1.2 bus2=H1.1.2  linecode=dropline length=0.02 units=km
+New Line.Drop_H2  phases=2 bus1=sourcebus.1.2 bus2=H2.1.2  linecode=dropline length=0.02 units=km
+New Line.Drop_H3  phases=2 bus1=B1.1.2        bus2=H3.1.2  linecode=dropline length=0.02 units=km
+New Line.Drop_H4  phases=2 bus1=B1.1.2        bus2=H4.1.2  linecode=dropline length=0.02 units=km
+New Line.Drop_H5  phases=2 bus1=B2.1.2        bus2=H5.1.2  linecode=dropline length=0.02 units=km
+New Line.Drop_H6  phases=2 bus1=B2.1.2        bus2=H6.1.2  linecode=dropline length=0.02 units=km
+New Line.Drop_H7  phases=2 bus1=B3.1.2        bus2=H7.1.2  linecode=dropline length=0.02 units=km
+New Line.Drop_H8  phases=2 bus1=B3.1.2        bus2=H8.1.2  linecode=dropline length=0.02 units=km
+New Line.Drop_H9  phases=2 bus1=B4.1.2        bus2=H9.1.2  linecode=dropline length=0.02 units=km
+New Line.Drop_H10 phases=2 bus1=B4.1.2        bus2=H10.1.2 linecode=dropline length=0.02 units=km
+New Line.Drop_H11 phases=2 bus1=B5.1.2        bus2=H11.1.2 linecode=dropline length=0.02 units=km
+New Line.Drop_H12 phases=2 bus1=B5.1.2        bus2=H12.1.2 linecode=dropline length=0.02 units=km
+
+
+! LOADS (base case: 6.25 kW each = 75 kW total)
+
+New Load.L1  phases=1 bus1=H1.1.2  kV=0.24 kW=6.25 kvar=0 model=1
+New Load.L2  phases=1 bus1=H2.1.2  kV=0.24 kW=6.25 kvar=0 model=1
+New Load.L3  phases=1 bus1=H3.1.2  kV=0.24 kW=6.25 kvar=0 model=1
+New Load.L4  phases=1 bus1=H4.1.2  kV=0.24 kW=6.25 kvar=0 model=1
+New Load.L5  phases=1 bus1=H5.1.2  kV=0.24 kW=6.25 kvar=0 model=1
+New Load.L6  phases=1 bus1=H6.1.2  kV=0.24 kW=6.25 kvar=0 model=1
+New Load.L7  phases=1 bus1=H7.1.2  kV=0.24 kW=6.25 kvar=0 model=1
+New Load.L8  phases=1 bus1=H8.1.2  kV=0.24 kW=6.25 kvar=0 model=1
+New Load.L9  phases=1 bus1=H9.1.2  kV=0.24 kW=6.25 kvar=0 model=1
+New Load.L10 phases=1 bus1=H10.1.2 kV=0.24 kW=6.25 kvar=0 model=1
+New Load.L11 phases=1 bus1=H11.1.2 kV=0.24 kW=6.25 kvar=0 model=1
+New Load.L12 phases=1 bus1=H12.1.2 kV=0.24 kW=6.25 kvar=0 model=1
+
+
+! PV SYSTEMS
+! Properties explained:
+!   phases=1        : single-phase inverter
+!   bus1=H1.1.2     : connected L-L (240V)
+!   kV=0.24         : rated voltage = 240V L-L
+!   kVA=8.4         : inverter apparent power rating
+!   Pmpp=8.4        : max DC power at irradiance=1.0 kW/m2
+!   irradiance=1.0  : present irradiance (1.0 = full sun = Pmpp)
+!   %cutin=0.1      : inverter turns ON when Pdc > 0.1% of kVA
+!   %cutout=0.1     : inverter turns OFF when Pdc < 0.1% of kVA
+!   WattPriority=no: reactive power has priority over active
+!   Vmaxpu=1.10     : trip if V > 1.10 pu
+!   Vminpu=0.88     : trip if V < 0.88 pu
+!   kvarMax=3.70    : max reactive injection (0.44 x 8.4 kVA)
+!   kvarMaxAbs=3.70 : max reactive absorption (Category B)
+!   VarFollowInverter=no : when set to False, the PVSystem will generate/absorb reactive power regardless of the status of the inverter.
+!   (kvarMax/kvarMaxAbs not used in base case pf=1, ready for volt-var)
+
+New PVSystem.PV_H1  phases=1 bus1=H1.1.2 conn=delta kV=0.24 kVA=8.4 Pmpp=8.4 irradiance=1.0 %cutin=0.1 %cutout=0.1 WattPriority=no Vmaxpu=1.10 Vminpu=0.88 kvarMax=3.7 kvarMaxAbs=3.7 VarFollowInverter=no  
+New PVSystem.PV_H2  phases=1 bus1=H2.1.2 conn=delta kV=0.24 kVA=8.4 Pmpp=8.4 irradiance=1.0 %cutin=0.1 %cutout=0.1 WattPriority=no Vmaxpu=1.10 Vminpu=0.88 kvarMax=3.7 kvarMaxAbs=3.7 VarFollowInverter=no
+New PVSystem.PV_H3  phases=1 bus1=H3.1.2 conn=delta kV=0.24 kVA=8.4 Pmpp=8.4 irradiance=1.0 %cutin=0.1 %cutout=0.1 WattPriority=no Vmaxpu=1.10 Vminpu=0.88 kvarMax=3.7 kvarMaxAbs=3.7 VarFollowInverter=no
+New PVSystem.PV_H4  phases=1 bus1=H4.1.2 conn=delta kV=0.24 kVA=8.4 Pmpp=8.4 irradiance=1.0 %cutin=0.1 %cutout=0.1 WattPriority=no Vmaxpu=1.10 Vminpu=0.88 kvarMax=3.7 kvarMaxAbs=3.7 VarFollowInverter=no
+New PVSystem.PV_H5  phases=1 bus1=H5.1.2 conn=delta kV=0.24 kVA=8.4 Pmpp=8.4 irradiance=1.0 %cutin=0.1 %cutout=0.1 WattPriority=no Vmaxpu=1.10 Vminpu=0.88 kvarMax=3.7 kvarMaxAbs=3.7 VarFollowInverter=no
+New PVSystem.PV_H6  phases=1 bus1=H6.1.2 conn=delta kV=0.24 kVA=8.4 Pmpp=8.4 irradiance=1.0 %cutin=0.1 %cutout=0.1 WattPriority=no Vmaxpu=1.10 Vminpu=0.88 kvarMax=3.7 kvarMaxAbs=3.7 VarFollowInverter=no
+New PVSystem.PV_H7  phases=1 bus1=H7.1.2 conn=delta kV=0.24 kVA=8.4 Pmpp=8.4 irradiance=1.0 %cutin=0.1 %cutout=0.1 WattPriority=no Vmaxpu=1.10 Vminpu=0.88 kvarMax=3.7 kvarMaxAbs=3.7 VarFollowInverter=no
+New PVSystem.PV_H8  phases=1 bus1=H8.1.2 conn=delta kV=0.24 kVA=8.4 Pmpp=8.4 irradiance=1.0 %cutin=0.1 %cutout=0.1 WattPriority=no Vmaxpu=1.10 Vminpu=0.88 kvarMax=3.7 kvarMaxAbs=3.7 VarFollowInverter=no
+New PVSystem.PV_H9  phases=1 bus1=H9.1.2 conn=delta kV=0.24 kVA=8.4 Pmpp=8.4 irradiance=1.0 %cutin=0.1 %cutout=0.1 WattPriority=no Vmaxpu=1.10 Vminpu=0.88 kvarMax=3.7 kvarMaxAbs=3.7 VarFollowInverter=no
+New PVSystem.PV_H10 phases=1 bus1=H10.1.2 conn=delta kV=0.24 kVA=8.4 Pmpp=8.4 irradiance=1.0 %cutin=0.1 %cutout=0.1 WattPriority=no Vmaxpu=1.10 Vminpu=0.88 kvarMax=3.7 kvarMaxAbs=3.7 VarFollowInverter=no
+New PVSystem.PV_H11 phases=1 bus1=H11.1.2 conn=delta kV=0.24 kVA=8.4 Pmpp=8.4 irradiance=1.0 %cutin=0.1 %cutout=0.1 WattPriority=no Vmaxpu=1.10 Vminpu=0.88 kvarMax=3.7 kvarMaxAbs=3.7 VarFollowInverter=no
+New PVSystem.PV_H12 phases=1 bus1=H12.1.2 conn=delta kV=0.24 kVA=8.4 Pmpp=8.4 irradiance=1.0 %cutin=0.1 %cutout=0.1 WattPriority=no Vmaxpu=1.10 Vminpu=0.88 kvarMax=3.7 kvarMaxAbs=3.7 VarFollowInverter=no
+
+
+! VOLT-VAR CURVE (IEEE 1547-2018 standard)
+! X = voltage in pu of PVSystem rated kV (0.24 kV)
+! Y = reactive power in pu of kvarMax (positive) / kvarMaxAbs (negative)
+
+New XYCurve.vv_curve
+~ npts=4
+~ Xarray=[0.92, 0.98, 1.02, 1.08]
+~ Yarray=[1.0,  0.0,  0.0, -1.0]
+
+
+! INVCONTROL - Volt-Var, disabled by default (base case =  pf=1)
+
+New InvControl.VV_Control
+~ mode=VOLTVAR
+~ vvc_curve1=vv_curve
+~ voltage_curvex_ref=rated
+~ RefReactivePower=VARMAX
+~ deltaQ_factor=0.3
+~ VoltageChangeTolerance=0.0001
+~ VarChangeTolerance=0.025
+~ enabled=no
+~ EventLog=yes
+
+
+! VOLT-WATT CURVE (IEEE 1547-2018 standard)
+! X = voltage in pu of PVSystem rated kV (0.24 kV L-L)
+! Y = active power limit in pu of Pmpp
+! Curtailment starts at 1.05 pu, holds at 20% from 1.08 pu onward
+
+New XYCurve.vw_curve
+~ npts=4
+~ Xarray=[1.00, 1.045, 1.08, 1.10]
+~ Yarray=[1.0,  1.0,  0.2,  0.2]
+
+
+! INVCONTROL - Volt-Watt, disabled by default (base case = pf=1.0)
+
+New InvControl.VW_Control
+~ mode=VOLTWATT
+~ voltwatt_curve=vw_curve
+~ voltage_curvex_ref=rated
+~ VoltwattYAxis=PMPPPU
+~ deltaP_factor=0.3
+~ VoltageChangeTolerance=0.0001
+~ ActivePChangeTolerance=0.025
+~ enabled=no
+~ EventLog=yes
+
+
+! INVCONTROL - Combined Volt-Var + Volt-Watt
+
+New InvControl.VV_VW_Control
+~ CombiMode=VV_VW
+~ vvc_curve1=vv_curve
+~ voltwatt_curve=vw_curve
+~ voltage_curvex_ref=rated
+~ RefReactivePower=VARMAX
+~ VoltwattYAxis=PMPPPU
+~ deltaQ_factor=0.3
+~ deltaP_factor=0.3
+~ VoltageChangeTolerance=0.0001
+~ VarChangeTolerance=0.025
+~ ActivePChangeTolerance=0.025
+~ enabled=no
+~ EventLog=yes
+
+
+! MONITORS
+
+New Monitor.Mon_XFM1  element=Transformer.XFM1  terminal=2 mode=1
+New Monitor.Mon_H1    element=PVSystem.PV_H1    terminal=1 mode=1
+New Monitor.Mon_H6    element=PVSystem.PV_H6    terminal=1 mode=1
+New Monitor.Mon_H12   element=PVSystem.PV_H12   terminal=1 mode=1
+
+New EnergyMeter.Meter1 element=Transformer.XFM1 terminal=2
+
+Set mode=Snapshot
+Set controlmode=Static
+Set maxiter=100
+Set maxcontroliter=50
+Set tolerance=0.0001
+
+Solve
+//Show Voltages LN nodes
+//Show Powers kVA elements
+//Show Losses

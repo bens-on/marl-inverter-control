@@ -1,0 +1,774 @@
+{
+  "status": "diagnostic snapshots; not a paper replication or time-series evaluation",
+  "source_sha256": "0b2b192666878f0582313e0915d261fd0abcb4a7e047e12b7de6039b7d0de84c",
+  "engine_version": "DSS C-API Library version 0.14.5 revision 87d85c2622c8281b92255335bc7c09b11191b21d based on OpenDSS SVN 3723 [FPC 3.2.2] (64-bit build) MVMULT INCREMENTAL_Y CONTEXT_API PM 20240329033829; License Status: Open \nDSS-Python version: 0.15.7\nOpenDSSDirect.py version: 0.9.4",
+  "attempted_cases": 96,
+  "summary": [
+    {
+      "monitoring": "supplied",
+      "policy": "unity",
+      "attempted": 12,
+      "successful": 11,
+      "strictly_feasible": 7
+    },
+    {
+      "monitoring": "supplied",
+      "policy": "volt_var",
+      "attempted": 12,
+      "successful": 10,
+      "strictly_feasible": 4
+    },
+    {
+      "monitoring": "supplied",
+      "policy": "volt_watt",
+      "attempted": 12,
+      "successful": 11,
+      "strictly_feasible": 7
+    },
+    {
+      "monitoring": "supplied",
+      "policy": "combined",
+      "attempted": 12,
+      "successful": 10,
+      "strictly_feasible": 4
+    },
+    {
+      "monitoring": "line_to_line",
+      "policy": "unity",
+      "attempted": 12,
+      "successful": 11,
+      "strictly_feasible": 7
+    },
+    {
+      "monitoring": "line_to_line",
+      "policy": "volt_var",
+      "attempted": 12,
+      "successful": 12,
+      "strictly_feasible": 9
+    },
+    {
+      "monitoring": "line_to_line",
+      "policy": "volt_watt",
+      "attempted": 12,
+      "successful": 11,
+      "strictly_feasible": 7
+    },
+    {
+      "monitoring": "line_to_line",
+      "policy": "combined",
+      "attempted": 12,
+      "successful": 12,
+      "strictly_feasible": 9
+    }
+  ],
+  "light_load_full_solar": [
+    {
+      "load_multiplier": 0.2,
+      "irradiance_kw_m2": 1.0,
+      "policy": "unity",
+      "monitoring": "supplied",
+      "power_flow_converged": true,
+      "controls_converged": true,
+      "success": true,
+      "control_iterations": 1,
+      "household_voltage_pu": {
+        "pv_h1": 1.0408882875086232,
+        "pv_h2": 1.0408882875086234,
+        "pv_h3": 1.0566543833064435,
+        "pv_h4": 1.0566543833064435,
+        "pv_h5": 1.0691940132731121,
+        "pv_h6": 1.0691940132731121,
+        "pv_h7": 1.078560108599693,
+        "pv_h8": 1.078560108599693,
+        "pv_h9": 1.0847859262292951,
+        "pv_h10": 1.0847859262292951,
+        "pv_h11": 1.087893390589355,
+        "pv_h12": 1.087893390589355
+      },
+      "pv_power": {
+        "pv_h1": {
+          "p_kw": 8.400021953487055,
+          "q_kvar": 3.0897456810805544e-05
+        },
+        "pv_h2": {
+          "p_kw": 8.400021953487057,
+          "q_kvar": 3.089745681120345e-05
+        },
+        "pv_h3": {
+          "p_kw": 8.400035065642943,
+          "q_kvar": 3.131927400917833e-05
+        },
+        "pv_h4": {
+          "p_kw": 8.400035065642943,
+          "q_kvar": 3.131927400917833e-05
+        },
+        "pv_h5": {
+          "p_kw": 8.400045824330089,
+          "q_kvar": 3.179138247443904e-05
+        },
+        "pv_h6": {
+          "p_kw": 8.400045824330089,
+          "q_kvar": 3.179138247443904e-05
+        },
+        "pv_h7": {
+          "p_kw": 8.400054146197293,
+          "q_kvar": 3.2234218634557416e-05
+        },
+        "pv_h8": {
+          "p_kw": 8.400054146197293,
+          "q_kvar": 3.2234218634557416e-05
+        },
+        "pv_h9": {
+          "p_kw": 8.400059814749287,
+          "q_kvar": 3.257049643633561e-05
+        },
+        "pv_h10": {
+          "p_kw": 8.400059814749287,
+          "q_kvar": 3.257049643633561e-05
+        },
+        "pv_h11": {
+          "p_kw": 8.400062685261908,
+          "q_kvar": 3.27507221789744e-05
+        },
+        "pv_h12": {
+          "p_kw": 8.400062685261908,
+          "q_kvar": 3.27507221789744e-05
+        }
+      },
+      "min_voltage_pu": 1.0408882875086232,
+      "max_voltage_pu": 1.087893390589355,
+      "worst_exceedance_pu": 0.037893390589355036,
+      "above_reference_1_058_pu": true,
+      "losses_kw": 4.21130851060132,
+      "line_current_a": {
+        "bb1": 274.6891573200368,
+        "bb2": 218.42621857432843,
+        "bb3": 163.05810198747758,
+        "bb4": 108.34672704857618,
+        "bb5": 54.066541797928814,
+        "drop_h1": 28.6214795311984,
+        "drop_h2": 28.62147953120385,
+        "drop_h3": 28.131847527587016,
+        "drop_h4": 28.131847527587016,
+        "drop_h5": 27.684189927593078,
+        "drop_h6": 27.684189927593078,
+        "drop_h7": 27.35572002273253,
+        "drop_h8": 27.35572002273253,
+        "drop_h9": 27.140096450409214,
+        "drop_h10": 27.140096450409214,
+        "drop_h11": 27.033270896565366,
+        "drop_h12": 27.033270896565366
+      },
+      "total_p_kw": 100.80055897933715,
+      "total_q_kvar": 0.0003831271010889786,
+      "delivered_p_reduction_vs_unity_kw": 0.0
+    },
+    {
+      "load_multiplier": 0.2,
+      "irradiance_kw_m2": 1.0,
+      "policy": "volt_var",
+      "monitoring": "supplied",
+      "power_flow_converged": false,
+      "controls_converged": true,
+      "success": false,
+      "control_iterations": 1
+    },
+    {
+      "load_multiplier": 0.2,
+      "irradiance_kw_m2": 1.0,
+      "policy": "volt_watt",
+      "monitoring": "supplied",
+      "power_flow_converged": true,
+      "controls_converged": true,
+      "success": true,
+      "control_iterations": 2,
+      "household_voltage_pu": {
+        "pv_h1": 1.0408879997412004,
+        "pv_h2": 1.0408879997412002,
+        "pv_h3": 1.0566539336692304,
+        "pv_h4": 1.0566539336692304,
+        "pv_h5": 1.0691934268575036,
+        "pv_h6": 1.0691934268575036,
+        "pv_h7": 1.0785594142371693,
+        "pv_h8": 1.0785594142371693,
+        "pv_h9": 1.0847851573151435,
+        "pv_h10": 1.0847851573151435,
+        "pv_h11": 1.0878925836166673,
+        "pv_h12": 1.0878925836166673
+      },
+      "pv_power": {
+        "pv_h1": {
+          "p_kw": 8.40000027266608,
+          "q_kvar": 3.595843095354498e-07
+        },
+        "pv_h2": {
+          "p_kw": 8.400000272666077,
+          "q_kvar": 3.595843089954087e-07
+        },
+        "pv_h3": {
+          "p_kw": 8.400000429097071,
+          "q_kvar": 3.601485462356724e-07
+        },
+        "pv_h4": {
+          "p_kw": 8.400000429097071,
+          "q_kvar": 3.601485462356724e-07
+        },
+        "pv_h5": {
+          "p_kw": 8.400000557703322,
+          "q_kvar": 3.621949569484334e-07
+        },
+        "pv_h6": {
+          "p_kw": 8.400000557703322,
+          "q_kvar": 3.621949569484334e-07
+        },
+        "pv_h7": {
+          "p_kw": 8.400000657274138,
+          "q_kvar": 3.647753726455233e-07
+        },
+        "pv_h8": {
+          "p_kw": 8.400000657274138,
+          "q_kvar": 3.647753726455233e-07
+        },
+        "pv_h9": {
+          "p_kw": 8.400000725139147,
+          "q_kvar": 3.6697950065237017e-07
+        },
+        "pv_h10": {
+          "p_kw": 8.400000725139147,
+          "q_kvar": 3.6697950065237017e-07
+        },
+        "pv_h11": {
+          "p_kw": 8.400000759517107,
+          "q_kvar": 3.682240647430446e-07
+        },
+        "pv_h12": {
+          "p_kw": 8.400000759517107,
+          "q_kvar": 3.682240647430446e-07
+        }
+      },
+      "min_voltage_pu": 1.0408879997412002,
+      "max_voltage_pu": 1.0878925836166673,
+      "worst_exceedance_pu": 0.03789258361666725,
+      "above_reference_1_058_pu": true,
+      "losses_kw": 4.211236502128375,
+      "line_current_a": {
+        "bb1": 274.6866904329862,
+        "bb2": 218.42408986162155,
+        "bb3": 163.0564134996026,
+        "bb4": 108.3455570935765,
+        "bb5": 54.06594342930974,
+        "drop_h1": 28.621396219772354,
+        "drop_h2": 28.621396219772375,
+        "drop_h3": 28.13167844368284,
+        "drop_h4": 28.13167844368284,
+        "drop_h5": 27.683969816624735,
+        "drop_h6": 27.683969816624735,
+        "drop_h7": 27.35546075670495,
+        "drop_h8": 27.35546075670495,
+        "drop_h9": 27.139810657266498,
+        "drop_h10": 27.139810657266498,
+        "drop_h11": 27.03297171225643,
+        "drop_h12": 27.03297171225643
+      },
+      "total_p_kw": 100.80000680279373,
+      "total_q_kvar": 4.363813500980946e-06,
+      "delivered_p_reduction_vs_unity_kw": 0.0005521765434224335
+    },
+    {
+      "load_multiplier": 0.2,
+      "irradiance_kw_m2": 1.0,
+      "policy": "combined",
+      "monitoring": "supplied",
+      "power_flow_converged": false,
+      "controls_converged": true,
+      "success": false,
+      "control_iterations": 1
+    },
+    {
+      "load_multiplier": 0.2,
+      "irradiance_kw_m2": 1.0,
+      "policy": "unity",
+      "monitoring": "line_to_line",
+      "power_flow_converged": true,
+      "controls_converged": true,
+      "success": true,
+      "control_iterations": 1,
+      "household_voltage_pu": {
+        "pv_h1": 1.0408855671363642,
+        "pv_h2": 1.0408855671363644,
+        "pv_h3": 1.0566499723335456,
+        "pv_h4": 1.0566499723335456,
+        "pv_h5": 1.0691881805473462,
+        "pv_h6": 1.0691881805473462,
+        "pv_h7": 1.078553156264134,
+        "pv_h8": 1.078553156264134,
+        "pv_h9": 1.0847782017287395,
+        "pv_h10": 1.0847782017287395,
+        "pv_h11": 1.0878852722033234,
+        "pv_h12": 1.0878852722033234
+      },
+      "pv_power": {
+        "pv_h1": {
+          "p_kw": 8.399773324450294,
+          "q_kvar": -0.00024355176895217315
+        },
+        "pv_h2": {
+          "p_kw": 8.399773324450297,
+          "q_kvar": -0.00024355176895268478
+        },
+        "pv_h3": {
+          "p_kw": 8.399658026513876,
+          "q_kvar": -0.00023330741750865556
+        },
+        "pv_h4": {
+          "p_kw": 8.399658026513876,
+          "q_kvar": -0.00023330741750865556
+        },
+        "pv_h5": {
+          "p_kw": 8.399562661163964,
+          "q_kvar": -0.00022625710078523313
+        },
+        "pv_h6": {
+          "p_kw": 8.399562661163964,
+          "q_kvar": -0.00022625710078523313
+        },
+        "pv_h7": {
+          "p_kw": 8.399488620268931,
+          "q_kvar": -0.00022170614444766597
+        },
+        "pv_h8": {
+          "p_kw": 8.399488620268931,
+          "q_kvar": -0.00022170614444766597
+        },
+        "pv_h9": {
+          "p_kw": 8.39943806729425,
+          "q_kvar": -0.0002190133718486323
+        },
+        "pv_h10": {
+          "p_kw": 8.39943806729425,
+          "q_kvar": -0.0002190133718486323
+        },
+        "pv_h11": {
+          "p_kw": 8.399412434266516,
+          "q_kvar": -0.00021776753873746155
+        },
+        "pv_h12": {
+          "p_kw": 8.399412434266516,
+          "q_kvar": -0.00021776753873746155
+        }
+      },
+      "min_voltage_pu": 1.0408855671363642,
+      "max_voltage_pu": 1.0878852722033234,
+      "worst_exceedance_pu": 0.037885272203323384,
+      "above_reference_1_058_pu": true,
+      "losses_kw": 4.2105409367768445,
+      "line_current_a": {
+        "bb1": 274.6628561382453,
+        "bb2": 218.40363299694758,
+        "bb3": 163.0402452566954,
+        "bb4": 108.33437976341665,
+        "bb5": 54.06023414535535,
+        "drop_h1": 28.620508209617746,
+        "drop_h2": 28.620508209617007,
+        "drop_h3": 28.1299894987128,
+        "drop_h4": 28.1299894987128,
+        "drop_h5": 27.68182542775628,
+        "drop_h6": 27.68182542775628,
+        "drop_h7": 27.352965281395274,
+        "drop_h8": 27.352965281395274,
+        "drop_h9": 27.137076631965,
+        "drop_h10": 27.137076631965,
+        "drop_h11": 27.030117070277853,
+        "drop_h12": 27.030117070277853
+      },
+      "total_p_kw": 100.79466626791566,
+      "total_q_kvar": -0.002723206684560155,
+      "delivered_p_reduction_vs_unity_kw": 0.0
+    },
+    {
+      "load_multiplier": 0.2,
+      "irradiance_kw_m2": 1.0,
+      "policy": "volt_var",
+      "monitoring": "line_to_line",
+      "power_flow_converged": true,
+      "controls_converged": true,
+      "success": true,
+      "control_iterations": 13,
+      "household_voltage_pu": {
+        "pv_h1": 1.0261305148731628,
+        "pv_h2": 1.0261305148731628,
+        "pv_h3": 1.0400293969324654,
+        "pv_h4": 1.0400293969324654,
+        "pv_h5": 1.0508953579933786,
+        "pv_h6": 1.0508953579933786,
+        "pv_h7": 1.0588789421535998,
+        "pv_h8": 1.0588789421535998,
+        "pv_h9": 1.0641232433982497,
+        "pv_h10": 1.0641232433982497,
+        "pv_h11": 1.066722023621426,
+        "pv_h12": 1.066722023621426
+      },
+      "pv_power": {
+        "pv_h1": {
+          "p_kw": 8.389630529303913,
+          "q_kvar": -0.41724980713948007
+        },
+        "pv_h2": {
+          "p_kw": 8.389630529303918,
+          "q_kvar": -0.41724980713948445
+        },
+        "pv_h3": {
+          "p_kw": 8.306537587881348,
+          "q_kvar": -1.2495746056352801
+        },
+        "pv_h4": {
+          "p_kw": 8.306537587881348,
+          "q_kvar": -1.2495746056352801
+        },
+        "pv_h5": {
+          "p_kw": 8.181725225482246,
+          "q_kvar": -1.9024669793967628
+        },
+        "pv_h6": {
+          "p_kw": 8.181725225482246,
+          "q_kvar": -1.9024669793967628
+        },
+        "pv_h7": {
+          "p_kw": 8.053885144897972,
+          "q_kvar": -2.38640850653067
+        },
+        "pv_h8": {
+          "p_kw": 8.053885144897972,
+          "q_kvar": -2.38640850653067
+        },
+        "pv_h9": {
+          "p_kw": 7.952562182800742,
+          "q_kvar": -2.7049525571968176
+        },
+        "pv_h10": {
+          "p_kw": 7.952562182800742,
+          "q_kvar": -2.7049525571968176
+        },
+        "pv_h11": {
+          "p_kw": 7.897719682581629,
+          "q_kvar": -2.861125385259321
+        },
+        "pv_h12": {
+          "p_kw": 7.897719682581629,
+          "q_kvar": -2.861125385259321
+        }
+      },
+      "min_voltage_pu": 1.0261305148731628,
+      "max_voltage_pu": 1.066722023621426,
+      "worst_exceedance_pu": 0.016722023621426052,
+      "above_reference_1_058_pu": true,
+      "losses_kw": 4.432605258096359,
+      "line_current_a": {
+        "bb1": 282.3960493532823,
+        "bb2": 225.79216757109043,
+        "bb3": 169.10848359471362,
+        "bb4": 112.59789397161886,
+        "bb5": 56.25048255984452,
+        "drop_h1": 29.040378614713305,
+        "drop_h2": 29.040378614714857,
+        "drop_h3": 28.710411582040134,
+        "drop_h4": 28.710411582040134,
+        "drop_h5": 28.491589123879677,
+        "drop_h6": 28.491589123879677,
+        "drop_h7": 28.293394703964918,
+        "drop_h8": 28.293394703964918,
+        "drop_h9": 28.17820501097703,
+        "drop_h10": 28.17820501097703,
+        "drop_h11": 28.12524121048571,
+        "drop_h12": 28.12524121048571
+      },
+      "total_p_kw": 97.5641207058957,
+      "total_q_kvar": -23.04355568231667,
+      "delivered_p_reduction_vs_unity_kw": 3.2305455620199552
+    },
+    {
+      "load_multiplier": 0.2,
+      "irradiance_kw_m2": 1.0,
+      "policy": "volt_watt",
+      "monitoring": "line_to_line",
+      "power_flow_converged": true,
+      "controls_converged": true,
+      "success": true,
+      "control_iterations": 9,
+      "household_voltage_pu": {
+        "pv_h1": 1.0364321093023667,
+        "pv_h2": 1.0364321093023667,
+        "pv_h3": 1.0469747794132396,
+        "pv_h4": 1.0469747794132396,
+        "pv_h5": 1.054227531319571,
+        "pv_h6": 1.054227531319571,
+        "pv_h7": 1.0591900323411303,
+        "pv_h8": 1.0591900323411303,
+        "pv_h9": 1.0623020992213053,
+        "pv_h10": 1.0623020992213053,
+        "pv_h11": 1.0637996267609997,
+        "pv_h12": 1.0637996267609997
+      },
+      "pv_power": {
+        "pv_h1": {
+          "p_kw": 8.399989704257072,
+          "q_kvar": -9.5836980516567e-06
+        },
+        "pv_h2": {
+          "p_kw": 8.399989704257072,
+          "q_kvar": -9.583698051528764e-06
+        },
+        "pv_h3": {
+          "p_kw": 7.863729493699315,
+          "q_kvar": -8.537597391196708e-06
+        },
+        "pv_h4": {
+          "p_kw": 7.863729493699315,
+          "q_kvar": -8.537597391196708e-06
+        },
+        "pv_h5": {
+          "p_kw": 6.586175720066963,
+          "q_kvar": -7.142187033167512e-06
+        },
+        "pv_h6": {
+          "p_kw": 6.586175720066963,
+          "q_kvar": -7.142187033167512e-06
+        },
+        "pv_h7": {
+          "p_kw": 5.6570353794114325,
+          "q_kvar": -6.120649231163705e-06
+        },
+        "pv_h8": {
+          "p_kw": 5.6570353794114325,
+          "q_kvar": -6.120649231163705e-06
+        },
+        "pv_h9": {
+          "p_kw": 5.092063207644228,
+          "q_kvar": -5.5292324108082574e-06
+        },
+        "pv_h10": {
+          "p_kw": 5.092063207644228,
+          "q_kvar": -5.5292324108082574e-06
+        },
+        "pv_h11": {
+          "p_kw": 4.820813385336702,
+          "q_kvar": -5.249862892057859e-06
+        },
+        "pv_h12": {
+          "p_kw": 4.820813385336702,
+          "q_kvar": -5.249862892057859e-06
+        }
+      },
+      "min_voltage_pu": 1.0364321093023667,
+      "max_voltage_pu": 1.0637996267609997,
+      "worst_exceedance_pu": 0.013799626760999661,
+      "above_reference_1_058_pu": true,
+      "losses_kw": 2.032609070457692,
+      "line_current_a": {
+        "bb1": 186.8636331525446,
+        "bb2": 134.2222432455051,
+        "bb3": 92.12130206798227,
+        "bb4": 57.62128008639173,
+        "bb5": 27.713023943005787,
+        "drop_h1": 28.744402437094596,
+        "drop_h2": 28.744402437095456,
+        "drop_h3": 26.320789582026617,
+        "drop_h4": 26.320789582026617,
+        "drop_h5": 21.05049610170519,
+        "drop_h6": 21.05049610170519,
+        "drop_h7": 17.250016095749913,
+        "drop_h8": 17.250016095749913,
+        "drop_h9": 14.95412858653737,
+        "drop_h10": 14.95412858653737,
+        "drop_h11": 13.856511970042696,
+        "drop_h12": 13.856511970042696
+      },
+      "total_p_kw": 76.83961378083143,
+      "total_q_kvar": -8.432645401997355e-05,
+      "delivered_p_reduction_vs_unity_kw": 23.95505248708423
+    },
+    {
+      "load_multiplier": 0.2,
+      "irradiance_kw_m2": 1.0,
+      "policy": "combined",
+      "monitoring": "line_to_line",
+      "power_flow_converged": true,
+      "controls_converged": true,
+      "success": true,
+      "control_iterations": 8,
+      "household_voltage_pu": {
+        "pv_h1": 1.026608523588121,
+        "pv_h2": 1.026608523588121,
+        "pv_h3": 1.0384536563433535,
+        "pv_h4": 1.0384536563433535,
+        "pv_h5": 1.0471283296094542,
+        "pv_h6": 1.0471283296094542,
+        "pv_h7": 1.0528178774976555,
+        "pv_h8": 1.0528178774976555,
+        "pv_h9": 1.0563644384352893,
+        "pv_h10": 1.0563644384352893,
+        "pv_h11": 1.0580740416477656,
+        "pv_h12": 1.0580740416477656
+      },
+      "pv_power": {
+        "pv_h1": {
+          "p_kw": 8.388644163921246,
+          "q_kvar": -0.43642382276088476
+        },
+        "pv_h2": {
+          "p_kw": 8.388644163921244,
+          "q_kvar": -0.43642382276088154
+        },
+        "pv_h3": {
+          "p_kw": 8.278944402612307,
+          "q_kvar": -1.1139846794067347
+        },
+        "pv_h4": {
+          "p_kw": 8.278944402612307,
+          "q_kvar": -1.1139846794067347
+        },
+        "pv_h5": {
+          "p_kw": 7.834409029757188,
+          "q_kvar": -1.6151617524691069
+        },
+        "pv_h6": {
+          "p_kw": 7.834409029757188,
+          "q_kvar": -1.6151617524691069
+        },
+        "pv_h7": {
+          "p_kw": 6.824602175309994,
+          "q_kvar": -1.9564588334922528
+        },
+        "pv_h8": {
+          "p_kw": 6.824602175309994,
+          "q_kvar": -1.9564588334922528
+        },
+        "pv_h9": {
+          "p_kw": 6.186246229675479,
+          "q_kvar": -2.172616233781219
+        },
+        "pv_h10": {
+          "p_kw": 6.186246229675479,
+          "q_kvar": -2.172616233781219
+        },
+        "pv_h11": {
+          "p_kw": 5.890448567194523,
+          "q_kvar": -2.273147535290442
+        },
+        "pv_h12": {
+          "p_kw": 5.890448567194523,
+          "q_kvar": -2.273147535290442
+        }
+      },
+      "min_voltage_pu": 1.026608523588121,
+      "max_voltage_pu": 1.0580740416477656,
+      "worst_exceedance_pu": 0.008074041647765595,
+      "above_reference_1_058_pu": true,
+      "losses_kw": 3.1742996124075864,
+      "line_current_a": {
+        "bb1": 239.13071441761025,
+        "bb2": 182.95783043610191,
+        "bb3": 129.53523413437767,
+        "bb4": 82.9774372754409,
+        "bb5": 40.56086506156829,
+        "drop_h1": 29.027502941960382,
+        "drop_h2": 29.02750294195967,
+        "drop_h3": 28.554762134082488,
+        "drop_h4": 28.554762134082488,
+        "drop_h5": 26.977013717799878,
+        "drop_h6": 26.977013717799878,
+        "drop_h7": 23.356402620560356,
+        "drop_h8": 23.356402620560356,
+        "drop_h9": 21.2178295679973,
+        "drop_h10": 21.2178295679973,
+        "drop_h11": 20.280432455167826,
+        "drop_h12": 20.280432455167826
+      },
+      "total_p_kw": 86.80658913694147,
+      "total_q_kvar": -19.135585714401277,
+      "delivered_p_reduction_vs_unity_kw": 13.98807713097419
+    }
+  ],
+  "failed_cases": [
+    {
+      "load_multiplier": 0.0,
+      "irradiance_kw_m2": 1.0,
+      "policy": "unity",
+      "monitoring": "supplied",
+      "power_flow_converged": false,
+      "controls_converged": true,
+      "success": false,
+      "control_iterations": 1
+    },
+    {
+      "load_multiplier": 0.0,
+      "irradiance_kw_m2": 1.0,
+      "policy": "volt_var",
+      "monitoring": "supplied",
+      "power_flow_converged": false,
+      "controls_converged": true,
+      "success": false,
+      "control_iterations": 1
+    },
+    {
+      "load_multiplier": 0.0,
+      "irradiance_kw_m2": 1.0,
+      "policy": "volt_watt",
+      "monitoring": "supplied",
+      "power_flow_converged": false,
+      "controls_converged": true,
+      "success": false,
+      "control_iterations": 1
+    },
+    {
+      "load_multiplier": 0.0,
+      "irradiance_kw_m2": 1.0,
+      "policy": "combined",
+      "monitoring": "supplied",
+      "power_flow_converged": false,
+      "controls_converged": true,
+      "success": false,
+      "control_iterations": 1
+    },
+    {
+      "load_multiplier": 0.0,
+      "irradiance_kw_m2": 1.0,
+      "policy": "unity",
+      "monitoring": "line_to_line",
+      "power_flow_converged": false,
+      "controls_converged": true,
+      "success": false,
+      "control_iterations": 1
+    },
+    {
+      "load_multiplier": 0.0,
+      "irradiance_kw_m2": 1.0,
+      "policy": "volt_watt",
+      "monitoring": "line_to_line",
+      "power_flow_converged": false,
+      "controls_converged": true,
+      "success": false,
+      "control_iterations": 1
+    },
+    {
+      "load_multiplier": 0.2,
+      "irradiance_kw_m2": 1.0,
+      "policy": "volt_var",
+      "monitoring": "supplied",
+      "power_flow_converged": false,
+      "controls_converged": true,
+      "success": false,
+      "control_iterations": 1
+    },
+    {
+      "load_multiplier": 0.2,
+      "irradiance_kw_m2": 1.0,
+      "policy": "combined",
+      "monitoring": "supplied",
+      "power_flow_converged": false,
+      "controls_converged": true,
+      "success": false,
+      "control_iterations": 1
+    }
+  ]
+}

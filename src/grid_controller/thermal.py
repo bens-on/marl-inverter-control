@@ -14,12 +14,12 @@ MARGIN = 1.5
 _ratings = None
 
 
-def _phase_amp(name):
-    dss.Circuit.SetActiveElement(f'Line.{name}')
-    if not dss.CktElement.Enabled():
+def _phase_amp(name, engine=dss):
+    engine.Circuit.SetActiveElement(f'Line.{name}')
+    if not engine.CktElement.Enabled():
         return 0.0
-    count = dss.CktElement.NumConductors()
-    current = np.array(dss.CktElement.Currents(), dtype=float)
+    count = engine.CktElement.NumConductors()
+    current = np.array(engine.CktElement.Currents(), dtype=float)
     pairs = current[: 2 * count].reshape(-1, 2)
     return float(np.hypot(pairs[:, 0], pairs[:, 1]).max())
 
@@ -28,18 +28,20 @@ def study_ratings():
     """Return line name to provisional ampere rating. Cached after one base solve."""
     global _ratings
     if _ratings is None:
-        dss.Text.Command(f'Redirect "{ROOT / "data/feeders/ieee33/Master.dss"}"')
-        dss.Solution.Solve()
-        if not dss.Solution.Converged():
+        engine = dss.NewContext()
+        engine.Basic.AllowChangeDir(False)
+        engine.Text.Command(f'Redirect "{ROOT / "data/feeders/ieee33/Master.dss"}"')
+        engine.Solution.Solve()
+        if not engine.Solution.Converged():
             raise RuntimeError('Base rating solve failed')
         currents = {}
-        index = dss.Lines.First()
+        index = engine.Lines.First()
         while index:
-            name = dss.Lines.Name()
-            base = _phase_amp(name)
+            name = engine.Lines.Name()
+            base = _phase_amp(name, engine)
             if base >= 1.0:
                 currents[name] = base
-            index = dss.Lines.Next()
+            index = engine.Lines.Next()
         rating = MARGIN * max(currents.values())
         ratings = {name: rating for name in currents}
         if len(ratings) != 32:

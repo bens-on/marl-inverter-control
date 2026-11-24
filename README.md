@@ -1,5 +1,11 @@
 # Grid Controller
 
+## Current status — November 23, 2026
+
+The 33-bus method is checkpointed as a preliminary study with known issues. See the [closeout](Project%20Status/03_Pivot/IEEE33_Closeout.md) and [saved evidence summary](Project%20Status/03_Pivot/IEEE33_Evidence_Snapshot.json). The next implementation follows the [12-house iteration plan](Project%20Status/03_Pivot/LV_Iteration_2_Plan.md), informed by Rachana's resource response. The actual attachments still need to be imported and inspected.
+
+The thermal diagnostic currently changes the active circuit on first use; historical demo current/loss outputs need regeneration after repair. Earlier coordination conclusions overstate the audit because its screening margin differs from strict feasibility. The sections below describe historical development stages and are not the current execution plan.
+
 A research starting point for cooperative control of several PV inverters on a modified 33-bus distribution feeder. The revised question is: **Can decentralized inverter policies trained with a shared feeder-wide objective reduce voltage violations without excessive PV curtailment or branch overloads?**
 
 The October 18 proposal and `proposal_feedback.rtf` are retained unchanged in this directory. The feedback takes precedence for the working design: multi-agent reinforcement learning, centralized training with decentralized execution (CTDE), joint P/Q control, and an OpenDSS-based feeder. A balanced no-PV OpenDSS feeder is now implemented and checked against an independent power-flow calculation. No trained policy is supplied.

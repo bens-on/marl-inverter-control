@@ -6,6 +6,7 @@ from torch import nn
 from torch.distributions import Normal
 import opendssdirect as dss
 from grid_controller.core import project_action
+from grid_controller.thermal import branch_loading
 
 BUSES = (6,18,33)
 ROOT = Path(__file__).resolve().parents[2]
@@ -51,7 +52,8 @@ class Environment:
         excess=np.maximum(np.maximum(.95-v,v-1.05),0)
         curtail=max(0,1-actual[:,0].sum()/(1200*self.solar)) if self.solar else 0
         reward=-10*np.mean((excess/.05)**2)-curtail
-        return float(reward),dict(voltages=v.tolist(),p_kw=actual[:,0].tolist(),q_kvar=actual[:,1].tolist(),curtailment=curtail,voltage_violation=bool(excess.max()>0),worst_exceedance_pu=float(excess.max()),losses_kw=dss.Circuit.Losses()[0]/1000)
+        loading=branch_loading()
+        return float(reward),dict(voltages=v.tolist(),p_kw=actual[:,0].tolist(),q_kvar=actual[:,1].tolist(),curtailment=curtail,voltage_violation=bool(excess.max()>0),worst_exceedance_pu=float(excess.max()),losses_kw=dss.Circuit.Losses()[0]/1000,max_loading_pu=float(loading.max()),overloaded=bool(loading.max()>1),branch_loading_pu=loading.tolist())
 
 class Actor(nn.Module):
     def __init__(self):

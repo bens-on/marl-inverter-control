@@ -1,0 +1,151 @@
+{
+  "recorded_date": "2026-11-23",
+  "status": "historical saved results; not rerun",
+  "source_sha256": {
+    "results/experiment_v1/evaluation.json": "eccd737f5648fafb8f8fa9734dbc0e77b38b7fa39563955f7dab2cce5e4155d7",
+    "results/coordination_gap/audit.json": "972c03c3f9a773399c4090d8e5ec23c21bd632d9da581fef977426b0da5dcde2"
+  },
+  "evaluation_summary": [
+    {
+      "split": "core_evaluation",
+      "policy": "unity",
+      "seed": null,
+      "attempted": 36,
+      "failed": 0,
+      "mean_reward": -0.3904350041079576,
+      "violation_fraction_of_attempted": 0.8611111111111112,
+      "failure_or_violation_fraction": 0.8611111111111112,
+      "mean_worst_exceedance_pu": 0.014445068063341168,
+      "mean_curtailment_percent": 8.359640140614348e-10,
+      "mean_losses_kw": 133.1880892818508
+    },
+    {
+      "split": "core_evaluation",
+      "policy": "volt_var",
+      "seed": null,
+      "attempted": 36,
+      "failed": 0,
+      "mean_reward": -0.008200208656509677,
+      "violation_fraction_of_attempted": 0.25,
+      "failure_or_violation_fraction": 0.25,
+      "mean_worst_exceedance_pu": 0.0016179606435190051,
+      "mean_curtailment_percent": 2.004138808612647e-07,
+      "mean_losses_kw": 86.4834377929382
+    },
+    {
+      "split": "core_evaluation",
+      "policy": "learned",
+      "seed": 469,
+      "attempted": 36,
+      "failed": 0,
+      "mean_reward": -0.011211153476346622,
+      "violation_fraction_of_attempted": 0.25,
+      "failure_or_violation_fraction": 0.25,
+      "mean_worst_exceedance_pu": 0.0016614821181371526,
+      "mean_curtailment_percent": 0.21377052945532513,
+      "mean_losses_kw": 85.49054384927588
+    },
+    {
+      "split": "core_evaluation",
+      "policy": "learned",
+      "seed": 470,
+      "attempted": 36,
+      "failed": 0,
+      "mean_reward": -0.010587212076032842,
+      "violation_fraction_of_attempted": 0.25,
+      "failure_or_violation_fraction": 0.25,
+      "mean_worst_exceedance_pu": 0.001619554756318907,
+      "mean_curtailment_percent": 0.19141509496323267,
+      "mean_losses_kw": 85.43025078986028
+    },
+    {
+      "split": "core_evaluation",
+      "policy": "learned",
+      "seed": 471,
+      "attempted": 36,
+      "failed": 0,
+      "mean_reward": -0.01262421704004059,
+      "violation_fraction_of_attempted": 0.25,
+      "failure_or_violation_fraction": 0.25,
+      "mean_worst_exceedance_pu": 0.0015638033898129993,
+      "mean_curtailment_percent": 0.4517352082144753,
+      "mean_losses_kw": 85.47337016781172
+    },
+    {
+      "split": "stress_evaluation",
+      "policy": "unity",
+      "seed": null,
+      "attempted": 24,
+      "failed": 0,
+      "mean_reward": -4.601058741233431,
+      "violation_fraction_of_attempted": 1.0,
+      "failure_or_violation_fraction": 1.0,
+      "mean_worst_exceedance_pu": 0.05473799799126994,
+      "mean_curtailment_percent": 1.1141703763299187e-08,
+      "mean_losses_kw": 333.57982497306097
+    },
+    {
+      "split": "stress_evaluation",
+      "policy": "volt_var",
+      "seed": null,
+      "attempted": 24,
+      "failed": 0,
+      "mean_reward": -1.1241927715783795,
+      "violation_fraction_of_attempted": 1.0,
+      "failure_or_violation_fraction": 1.0,
+      "mean_worst_exceedance_pu": 0.030697040970633496,
+      "mean_curtailment_percent": 2.638596878027736e-07,
+      "mean_losses_kw": 230.5404188230747
+    },
+    {
+      "split": "stress_evaluation",
+      "policy": "learned",
+      "seed": 469,
+      "attempted": 24,
+      "failed": 0,
+      "mean_reward": -1.1703942508628706,
+      "violation_fraction_of_attempted": 1.0,
+      "failure_or_violation_fraction": 1.0,
+      "mean_worst_exceedance_pu": 0.031151299930197357,
+      "mean_curtailment_percent": 0.21338009082701634,
+      "mean_losses_kw": 231.80594230574775
+    },
+    {
+      "split": "stress_evaluation",
+      "policy": "learned",
+      "seed": 470,
+      "attempted": 24,
+      "failed": 0,
+      "mean_reward": -1.152923476722079,
+      "violation_fraction_of_attempted": 1.0,
+      "failure_or_violation_fraction": 1.0,
+      "mean_worst_exceedance_pu": 0.030975011587119756,
+      "mean_curtailment_percent": 0.1914642752124991,
+      "mean_losses_kw": 231.31087039968395
+    },
+    {
+      "split": "stress_evaluation",
+      "policy": "learned",
+      "seed": 471,
+      "attempted": 24,
+      "failed": 0,
+      "mean_reward": -1.1341176054322821,
+      "violation_fraction_of_attempted": 1.0,
+      "failure_or_violation_fraction": 1.0,
+      "mean_worst_exceedance_pu": 0.030755271823237767,
+      "mean_curtailment_percent": 0.45134377883288,
+      "mean_losses_kw": 230.84109505936547
+    }
+  ],
+  "coordination_audit": {
+    "examined": 120,
+    "status_counts": {
+      "search_infeasible": 3,
+      "constant_ok": 117
+    },
+    "screening_margin_pu": 0.005,
+    "constant_ok_with_exceedance_above_1e_6": 12,
+    "maximum_recorded_constant_ok_exceedance_pu": 0.004673678379704227,
+    "interpretation": "Screening acceptance is not strict feasibility; search failure is not infeasibility proof."
+  }
+}

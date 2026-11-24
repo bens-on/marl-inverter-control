@@ -10,7 +10,7 @@ requires-python = ">=3.11"
 dependencies = []
 
 [project.optional-dependencies]
-research = ["numpy", "pandas", "matplotlib", "torch", "jupyterlab", "ipywidgets", "nbconvert", "OpenDSSDirect.py", "pettingzoo", "gymnasium"]
+research = ["numpy", "scipy", "pandas", "matplotlib", "torch", "jupyterlab", "ipywidgets", "nbconvert", "OpenDSSDirect.py", "pettingzoo", "gymnasium"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

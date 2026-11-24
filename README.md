@@ -2,7 +2,7 @@
 
 ## Current status — iteration 2
 
-The supplied 12-house LV feeder is now imported and executable. See [implementation status](docs/LV12_IMPLEMENTATION.md) for native-control issues, the explicit line-to-line monitoring variant, diagnostic results, and remaining validation steps.
+The supplied 12-house LV feeder now has numerical reference checks, timestamped whole-day replay, available-AC energy accounting, transformer constraints, and conventional/centralized comparisons. See [validation and replay results](docs/LV12_VALIDATION_AND_REPLAY.md) for the current findings and [initial implementation status](docs/LV12_IMPLEMENTATION.md) for the historical native-control audit. Actual paper profiles and supplier confirmation remain pending. Presentation figures and a compact evidence bundle are in `report/lv12`.
 
 ```sh
 .venv/bin/python scripts/run_lv12_baselines.py

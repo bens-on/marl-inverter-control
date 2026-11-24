@@ -1,5 +1,7 @@
 # Iteration 2 implementation status — November 23, 2026
 
+Current continuation: see [validation, replay, and reference comparisons](LV12_VALIDATION_AND_REPLAY.md). Numerical settings and transformer feasibility were extended after this initial audit.
+
 ## Implemented and exercised
 
 The actual `rachana/12housenew.dss` is imported byte-for-byte into `data/feeders/lv12/source`; SHA-256 and provenance are recorded. The supplied PDFs remain in the local rachana folder, outside the code checkpoint. Cite Tonkoski, Lopes, and El-Fouly (2011), DOI 10.1109/TSTE.2010.2098483, for the feeder.

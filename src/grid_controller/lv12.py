@@ -15,7 +15,13 @@ CONTROLS = {'volt_var': 'vv_control', 'volt_watt': 'vw_control',
 
 
 class LV12Environment:
-    def __init__(self, source=SOURCE):
+    def __init__(self, source=SOURCE, *, tolerance=1e-8, control_tolerance=1e-5,
+                 max_iterations=500, max_control_iterations=300, algorithm="normal"):
+        if tolerance <= 0 or control_tolerance <= 0 or algorithm not in ("normal", "newton"):
+            raise ValueError("Invalid solver configuration")
+        self.solver_settings = dict(tolerance=tolerance, control_tolerance=control_tolerance,
+                                    max_iterations=max_iterations, max_control_iterations=max_control_iterations,
+                                    algorithm=algorithm)
         self.source = Path(source).resolve()
         if not self.source.is_file():
             raise FileNotFoundError(f'Missing supplied feeder: {self.source}')
@@ -80,6 +86,15 @@ class LV12Environment:
                         fields += ['VoltWatt_Curve', 'VoltWattYAxis']
                     cmd += ' '.join(f'{key}={original[key]}' for key in fields)
                     self.engine.Text.Command(cmd)
+        settings = self.solver_settings
+        self.engine.Text.Command(f'set tolerance={settings["tolerance"]} maxiterations={settings["max_iterations"]} '
+                                 f'maxcontroliter={settings["max_control_iterations"]} algorithm={settings["algorithm"]}')
+        active = ([CONTROLS[policy]] if monitoring == 'supplied' else
+                  [f'll_{i}' for i in range(len(self.pvs))]) if policy in CONTROLS else []
+        for name in active:
+            t = settings['control_tolerance']
+            self.engine.Text.Command(f'edit InvControl.{name} VoltageChangeTolerance={t} '
+                                    f'VarChangeTolerance={t} ActivePChangeTolerance={t}')
         self.engine.Solution.Solve()
         return self.measure()
 
@@ -96,6 +111,7 @@ class LV12Environment:
         if not np.isfinite(load).all() or not np.isfinite(solar).all() or min(load) < 0 or min(solar) < 0:
             raise ValueError('Load and irradiance must be finite and nonnegative')
         self.solar = solar.copy()
+        self.load_multipliers = load.copy()
         self.engine.Solution.LoadMult(1.)
         for name, scale in zip(self.loads, load):
             spec = self.base_loads[name]
@@ -141,6 +157,8 @@ class LV12Environment:
         e = self.engine
         success = bool(e.Solution.Converged() and e.Solution.ControlActionsDone())
         result = dict(policy=self.policy, monitoring=self.monitoring,
+                      solver_settings=self.solver_settings.copy(),
+                      power_flow_iterations=e.Solution.Iterations(),
                       power_flow_converged=bool(e.Solution.Converged()),
                       controls_converged=bool(e.Solution.ControlActionsDone()),
                       success=success, control_iterations=e.Solution.ControlIterations())
@@ -163,6 +181,17 @@ class LV12Environment:
             e.Circuit.SetActiveElement('Line.'+name)
             if e.CktElement.Enabled():
                 currents[name] = float(max(e.CktElement.CurrentsMagAng()[::2]))
+        transformer_loading = {}
+        for name in e.Transformers.AllNames():
+            e.Transformers.Name(name)
+            e.Circuit.SetActiveElement('Transformer.'+name)
+            count=e.CktElement.NumConductors()
+            terminal_powers=np.array(e.CktElement.Powers()).reshape(-1,count,2).sum(axis=1)
+            winding=[]
+            for index,power in enumerate(terminal_powers,1):
+                e.Transformers.Wdg(index)
+                winding.append(float(np.hypot(*power)/e.Transformers.kVA()))
+            transformer_loading[name]=max(winding)
         v = np.array(list(voltages.values()))
         if not np.isfinite(v).all() or np.any(v <= 0):
             raise RuntimeError('Invalid household voltage measurement')
@@ -172,6 +201,8 @@ class LV12Environment:
                       above_reference_1_058_pu=bool(np.any(v > 1.058+1e-6)),
                       losses_kw=float(e.Circuit.Losses()[0]/1000),
                       line_current_a=currents,
+                      transformer_loading_pu=transformer_loading,
+                      max_transformer_loading_pu=max(transformer_loading.values(),default=0.),
                       total_p_kw=sum(x['p_kw'] for x in powers.values()),
                       total_q_kvar=sum(x['q_kvar'] for x in powers.values()))
         return result

@@ -43,7 +43,7 @@ def main():
         for policy in ('unity','volt_var','volt_watt','combined'):
             cases=[r for r in rows if r['monitoring']==monitoring and r['policy']==policy]
             print(monitoring, policy, 'successful', sum(r['success'] for r in cases), '/', len(cases),
-                  'strictly_feasible',sum(r['success'] and r['worst_exceedance_pu']<=1e-6 for r in cases))
+                  'voltage_and_transformer_feasible',sum(r['success'] and r['worst_exceedance_pu']<=1e-6 and r['max_transformer_loading_pu']<=1.+1e-6 for r in cases))
     print('Saved',args.output/'baseline_audit.json')
 
 

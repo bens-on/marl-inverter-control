@@ -2,7 +2,11 @@
 
 ## Current status — iteration 2
 
-The supplied 12-house LV feeder now has numerical reference checks, timestamped whole-day replay, available-AC energy accounting, transformer constraints, and conventional/centralized comparisons. See [validation and replay results](docs/LV12_VALIDATION_AND_REPLAY.md) for the current findings and [initial implementation status](docs/LV12_IMPLEMENTATION.md) for the historical native-control audit. Actual paper profiles and supplier confirmation remain pending. Presentation figures and a compact evidence bundle are in `report/lv12`.
+The current study uses the supplied 12-house LV feeder with a documented line-to-line monitoring adaptation and **controlled synthetic profiles**. Further supplier contact is not a dependency. It includes complete-day replay, available-AC energy accounting, transformer constraints, tuned conventional controls, and a twelve-agent local policy trained with a centralized critic across three seeds.
+
+Read [the study design and limitations](docs/LV12_SYNTHETIC_STUDY.md), [the frozen evaluation results](report/lv12_learning/RESULTS.md), and [the saved-model demonstration notebook](notebooks/03_lv12_synthetic_study.ipynb). The rendered demonstration is in `report/lv12_learning/demonstration.html`. Presentation figures, day-level metrics, and three selected checkpoints are in `report/lv12_learning`.
+
+This is not a reproduction of the supplied paper's 24-hour experiment: its input arrays are unavailable. Unknown line ampacities also prevent full feeder thermal-compliance claims. The [earlier validation and replay audit](docs/LV12_VALIDATION_AND_REPLAY.md) documents numerical checks and remaining extreme-case failures; supplier-confirmation items there are historical and are not prerequisites for this explicitly adapted synthetic study.
 
 ```sh
 .venv/bin/python scripts/run_lv12_baselines.py
@@ -13,9 +17,9 @@ The [33-bus closeout](Project%20Status/03_Pivot/IEEE33_Closeout.md) preserves th
 
 A research starting point for cooperative control of several PV inverters on a modified 33-bus distribution feeder. The revised question is: **Can decentralized inverter policies trained with a shared feeder-wide objective reduce voltage violations without excessive PV curtailment or branch overloads?**
 
-The October 18 proposal and `proposal_feedback.rtf` are retained unchanged in this directory. The feedback takes precedence for the working design: multi-agent reinforcement learning, centralized training with decentralized execution (CTDE), joint P/Q control, and an OpenDSS-based feeder. A balanced no-PV OpenDSS feeder is now implemented and checked against an independent power-flow calculation. No trained policy is supplied.
+The October 18 proposal and `proposal_feedback.rtf` are retained unchanged in this directory. The feedback takes precedence for the working design: multi-agent reinforcement learning, centralized training with decentralized execution (CTDE), joint P/Q control, and an OpenDSS-based feeder. A balanced no-PV OpenDSS feeder is now implemented and checked against an independent power-flow calculation. That initial foundation did not include a trained policy; selected twelve-house policies are now supplied in the current study package.
 
-## Start here
+## Earlier foundation workflow (historical)
 
 1. Read [the implementation plan](docs/PROJECT_PLAN.md), particularly the assumptions and first milestone.
 2. Run the dependency-free engineering checks from the project root:

@@ -1,0 +1,28 @@
+{
+  "final_result_sha256": "0476f11a0275bffd36afb85c793b85fd3f69e2ff4fc3071f54644ee8e4877086",
+  "scope": "Separate current-injection solver; shared OpenDSS passive network data; fixed delivered P/Q; not a second engine",
+  "tolerance_pu": 1e-05,
+  "passed": true,
+  "checks": {
+    "tuned_combined": {
+      "verified_intervals": 384,
+      "max_voltage_error_pu": 5.640354849845153e-11,
+      "failures": []
+    },
+    "learned_469": {
+      "verified_intervals": 384,
+      "max_voltage_error_pu": 1.2054202080946652e-10,
+      "failures": []
+    },
+    "learned_470": {
+      "verified_intervals": 384,
+      "max_voltage_error_pu": 5.918443513053262e-11,
+      "failures": []
+    },
+    "learned_471": {
+      "verified_intervals": 384,
+      "max_voltage_error_pu": 1.2920731151666587e-10,
+      "failures": []
+    }
+  }
+}

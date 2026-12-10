@@ -1,0 +1,110 @@
+{
+  "contract": {
+    "schema": 1,
+    "features": [
+      "voltage_deviation_over_0_05",
+      "available_ac_over_kva",
+      "local_load_kw_over_kva",
+      "previous_p_over_kva",
+      "previous_q_over_kva",
+      "local_clock_sin",
+      "local_clock_cos",
+      "id_1",
+      "id_2",
+      "id_3",
+      "id_4",
+      "id_5",
+      "id_6",
+      "id_7",
+      "id_8",
+      "id_9",
+      "id_10",
+      "id_11",
+      "id_12"
+    ],
+    "agents": [
+      "pv_h1",
+      "pv_h2",
+      "pv_h3",
+      "pv_h4",
+      "pv_h5",
+      "pv_h6",
+      "pv_h7",
+      "pv_h8",
+      "pv_h9",
+      "pv_h10",
+      "pv_h11",
+      "pv_h12"
+    ],
+    "input_scaling": "fixed engineering scales, no fitted test statistics",
+    "actions": "sigmoid P fraction; tanh Q fraction of remaining capability; per-device kvar limits",
+    "monitoring": "explicit household line-to-line; native InvControls disabled for learned actions",
+    "profile_sha256": "7f610d4c4becc1f70cb7faf2701a7f8e0f39779ef062c9eba4a5efc834abf608",
+    "study_sha256": "6c0a22eee00194167421ad4b98d4963ac83c6ab9faa011c779160530cc4bdac6",
+    "files": {
+      "src/grid_controller/lv12.py": "6e343f4989ae2800a07f119b82ef60299a7440b8b32f6d76e4022af482fb48d0",
+      "src/grid_controller/lv12_availability.py": "71a16ff1703a0d89c5c9f7e34b3e4d06d663baea70bed805fc836b5da498766a",
+      "src/grid_controller/lv12_learning.py": "8038c9ceec18431aecb7245e4b2000820a058bff6f6a10487f6014c4b65b449b",
+      "data/feeders/lv12/source/12housenew.dss": "0b2b192666878f0582313e0915d261fd0abcb4a7e047e12b7de6039b7d0de84c"
+    }
+  },
+  "baseline_sha256": "4a9ad9e56a8c20489cc9a3435e48ba5053697f51347ae8b55383afd4bb38029d",
+  "checkpoints": {
+    "models/lv12_learning_v1/seed_469.pt": "59af1886ea61a0bf792dd60ceb89751ce754e6f40f9979ef7901ad5c3d46ca0b",
+    "models/lv12_learning_v1/seed_470.pt": "f4a410030249e8f95c48fcc13762e45444f71a8e84e82a3abb237f24a95ffcc1",
+    "models/lv12_learning_v1/seed_471.pt": "8e736e3e0c8e07db2257e8c1b51d8347fb8af392baaec1aeecd13f30c17d9ade"
+  },
+  "settings": {
+    "study": "adapted supplied 12-house feeder, controlled synthetic profile evaluation",
+    "profile_manifest": "configs/lv12_learning_profiles_v1.json",
+    "seeds": [
+      469,
+      470,
+      471
+    ],
+    "updates": 800,
+    "rollout_days_per_update": 2,
+    "ppo_epochs": 4,
+    "minibatch_steps": 48,
+    "actor_learning_rate": 0.0003,
+    "critic_learning_rate": 0.001,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_ratio": 0.2,
+    "entropy_coefficient": 0.005,
+    "gradient_clip": 0.5,
+    "validation_interval": 20,
+    "reward": {
+      "voltage_severity_weight": 100.0,
+      "transformer_severity_weight": 100.0,
+      "violation_indicator_weight": 2.0,
+      "curtailment_weight": 1.0,
+      "reactive_effort_weight": 0.01,
+      "solver_failure": -100.0,
+      "voltage_scale_pu": 0.05,
+      "transformer_scale_pu": 0.25,
+      "feasibility_tolerance": 1e-06
+    },
+    "baseline_search": {
+      "combined_curve_shifts": [
+        0.0,
+        -0.01,
+        -0.02,
+        -0.03
+      ],
+      "fixed_q_fractions": [
+        -1.0,
+        -0.5,
+        0.0,
+        0.5,
+        1.0
+      ]
+    },
+    "checkpoint_selection": "lexicographic validation failed hours, constraint-violation hours, severity integral, observed curtailed kWh",
+    "scope": "Quasi-static daily episodes; action affects next pre-control voltage and previous-power features. No inverter transient, ramp, delay, or physical dynamic-stability claim.",
+    "contact_dependency": "No supplier confirmation or external profile request required; numerical adaptation remains explicitly documented.",
+    "budget_decision": "After validation-only 240-update pilot: two seeds reached safe validation and continued reducing curtailment; third remained unsafe. Extend unchanged architecture/reward/data to 800 updates per seed. Pilot preserved. No final evaluation occurred before this decision."
+  },
+  "final_split": "reserved_final",
+  "status": "frozen before any final evaluation"
+}

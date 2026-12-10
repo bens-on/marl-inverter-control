@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-10",
+  "scope": "Final submission cleanup; no retraining or final-set reevaluation",
+  "tests": 22,
+  "tests_passed": true,
+  "python": "3.14.7",
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "torch": "2.15.0",
+    "OpenDSSDirect.py": "0.9.4",
+    "pandas": "3.1.0",
+    "matplotlib": "3.11.2",
+    "nbclient": "0.11.0",
+    "nbconvert": "7.17.2"
+  },
+  "quarto": "1.11.9",
+  "report": {
+    "narrative_words": 2360,
+    "embedded_figures": 6,
+    "tables": 1,
+    "external_resource_dependencies": [],
+    "all_notebook_cells_executed": true,
+    "sha256": "a8aa90cbe4ae97c332d3dcbe7b5c4636d7dbe8b97e6d149f38ebe91bf686395b"
+  },
+  "demo": {
+    "seed": 469,
+    "day": "sunny_04",
+    "intervals": 48,
+    "summary": {
+      "attempted_hours": 24.0,
+      "valid_hours": 24.0,
+      "failed_hours": 0.0,
+      "violation_hours": 0.0,
+      "overload_hours": 0.0,
+      "constraint_violation_hours": 0.0,
+      "available_kwh": 649.7155265999862,
+      "observed_delivered_kwh": 629.1795197606236,
+      "observed_curtailed_kwh": 20.536006839364756,
+      "observed_losses_kwh": 28.841184356467974,
+      "unknown_available_kwh": 0.0,
+      "complete": true,
+      "curtailed_kwh": 20.536006839364756,
+      "delivered_kwh": 629.1795197606236,
+      "losses_kwh": 28.841184356467974,
+      "worst_exceedance_pu": 0.0,
+      "failure_or_violation_fraction": 0.0,
+      "curtailed_kwh_lower_bound": 20.536006839364756,
+      "curtailed_kwh_upper_bound": 20.536006839364756,
+      "observed_household_curtailed_kwh": {
+        "pv_h1": 1.4154453674987582,
+        "pv_h2": 2.0768524950536413,
+        "pv_h3": 1.594682576861491,
+        "pv_h4": 1.6816339715689863,
+        "pv_h5": 1.651373554702836,
+        "pv_h6": 1.6572925165728227,
+        "pv_h7": 1.7595703183435463,
+        "pv_h8": 2.076689503229393,
+        "pv_h9": 1.7142959614749798,
+        "pv_h10": 1.551762966521494,
+        "pv_h11": 1.8992511298508212,
+        "pv_h12": 1.4571564776859942
+      }
+    }
+  },
+  "frozen_source_and_model_hashes_verified": true,
+  "raw_final_results_checksum_verified": true,
+  "extracted_zip_checks": {
+    "all_44_file_hashes_verified": true,
+    "tests_passed": 22,
+    "saved_model_validation_replay_passed": true,
+    "repository_paths_not_required": true
+  },
+  "browser_review": {
+    "equations_rendered": 11,
+    "javascript_errors": [],
+    "reviewed": [
+      "report title and narrative",
+      "inline and displayed equations",
+      "results table and charts",
+      "demonstration guide"
+    ]
+  }
+}

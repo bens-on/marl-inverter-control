@@ -4,10 +4,10 @@ __pycache__/
 *.egg-info/
 .ipynb_checkpoints/
 .DS_Store
-results/*
-!results/.gitkeep
-models/*
-!models/README.md
-
-# Locally supplied papers; model copy and hashes are tracked separately.
-rachana/
+.env
+*.env
+.quarto/
+02_Submission/
+01_Project/results/.matplotlib/
+01_Project/models/
+*_files/

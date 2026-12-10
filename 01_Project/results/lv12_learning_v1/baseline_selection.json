@@ -1,0 +1,339 @@
+{
+  "contract": {
+    "schema": 1,
+    "features": [
+      "voltage_deviation_over_0_05",
+      "available_ac_over_kva",
+      "local_load_kw_over_kva",
+      "previous_p_over_kva",
+      "previous_q_over_kva",
+      "local_clock_sin",
+      "local_clock_cos",
+      "id_1",
+      "id_2",
+      "id_3",
+      "id_4",
+      "id_5",
+      "id_6",
+      "id_7",
+      "id_8",
+      "id_9",
+      "id_10",
+      "id_11",
+      "id_12"
+    ],
+    "agents": [
+      "pv_h1",
+      "pv_h2",
+      "pv_h3",
+      "pv_h4",
+      "pv_h5",
+      "pv_h6",
+      "pv_h7",
+      "pv_h8",
+      "pv_h9",
+      "pv_h10",
+      "pv_h11",
+      "pv_h12"
+    ],
+    "input_scaling": "fixed engineering scales, no fitted test statistics",
+    "actions": "sigmoid P fraction; tanh Q fraction of remaining capability; per-device kvar limits",
+    "monitoring": "explicit household line-to-line; native InvControls disabled for learned actions",
+    "profile_sha256": "7f610d4c4becc1f70cb7faf2701a7f8e0f39779ef062c9eba4a5efc834abf608",
+    "study_sha256": "6c0a22eee00194167421ad4b98d4963ac83c6ab9faa011c779160530cc4bdac6",
+    "files": {
+      "src/grid_controller/lv12.py": "6e343f4989ae2800a07f119b82ef60299a7440b8b32f6d76e4022af482fb48d0",
+      "src/grid_controller/lv12_availability.py": "71a16ff1703a0d89c5c9f7e34b3e4d06d663baea70bed805fc836b5da498766a",
+      "src/grid_controller/lv12_learning.py": "8038c9ceec18431aecb7245e4b2000820a058bff6f6a10487f6014c4b65b449b",
+      "data/feeders/lv12/source/12housenew.dss": "0b2b192666878f0582313e0915d261fd0abcb4a7e047e12b7de6039b7d0de84c"
+    }
+  },
+  "candidates": [
+    {
+      "policy": "combined",
+      "shift": 0.0,
+      "selection_score": [
+        0.0,
+        12.0,
+        1.0252294415569365,
+        17.542884690870526
+      ],
+      "summary": {
+        "attempted_hours": 96.0,
+        "valid_hours": 96.0,
+        "failed_hours": 0.0,
+        "violation_hours": 12.0,
+        "overload_hours": 0.0,
+        "constraint_violation_hours": 12.0,
+        "available_kwh": 2472.446596199923,
+        "observed_curtailed_kwh": 17.542884690870526,
+        "observed_losses_kwh": 86.78718412909396,
+        "complete": true,
+        "curtailed_kwh": 17.542884690870526,
+        "losses_kwh": 86.78718412909396,
+        "worst_exceedance_pu": 0.0065476358967342385,
+        "mean_reward": -0.35713606719170915
+      }
+    },
+    {
+      "policy": "combined",
+      "shift": -0.01,
+      "selection_score": [
+        0.0,
+        0.0,
+        0.0,
+        48.237647487593435
+      ],
+      "summary": {
+        "attempted_hours": 96.0,
+        "valid_hours": 96.0,
+        "failed_hours": 0.0,
+        "violation_hours": 0.0,
+        "overload_hours": 0.0,
+        "constraint_violation_hours": 0.0,
+        "available_kwh": 2472.446596199923,
+        "observed_curtailed_kwh": 48.237647487593435,
+        "observed_losses_kwh": 87.43044109862919,
+        "complete": true,
+        "curtailed_kwh": 48.237647487593435,
+        "losses_kwh": 87.43044109862919,
+        "worst_exceedance_pu": 0.0,
+        "mean_reward": -0.0064725874152071865
+      }
+    },
+    {
+      "policy": "combined",
+      "shift": -0.02,
+      "selection_score": [
+        0.0,
+        0.0,
+        0.0,
+        96.82148949014143
+      ],
+      "summary": {
+        "attempted_hours": 96.0,
+        "valid_hours": 96.0,
+        "failed_hours": 0.0,
+        "violation_hours": 0.0,
+        "overload_hours": 0.0,
+        "constraint_violation_hours": 0.0,
+        "available_kwh": 2472.446596199923,
+        "observed_curtailed_kwh": 96.82148949014143,
+        "observed_losses_kwh": 88.08400440226373,
+        "complete": true,
+        "curtailed_kwh": 96.82148949014143,
+        "losses_kwh": 88.08400440226373,
+        "worst_exceedance_pu": 0.0,
+        "mean_reward": -0.013032989740982805
+      }
+    },
+    {
+      "policy": "combined",
+      "shift": -0.03,
+      "selection_score": [
+        0.0,
+        0.0,
+        0.0,
+        167.3084831246324
+      ],
+      "summary": {
+        "attempted_hours": 96.0,
+        "valid_hours": 96.0,
+        "failed_hours": 0.0,
+        "violation_hours": 0.0,
+        "overload_hours": 0.0,
+        "constraint_violation_hours": 0.0,
+        "available_kwh": 2472.446596199923,
+        "observed_curtailed_kwh": 167.3084831246324,
+        "observed_losses_kwh": 89.61775418371121,
+        "complete": true,
+        "curtailed_kwh": 167.3084831246324,
+        "losses_kwh": 89.61775418371121,
+        "worst_exceedance_pu": 0.0,
+        "mean_reward": -0.022866312139951134
+      }
+    },
+    {
+      "policy": "fixed_q_-1.0",
+      "shift": 0,
+      "selection_score": [
+        0.0,
+        13.5,
+        3.249254957349198,
+        6.330044865334784
+      ],
+      "summary": {
+        "attempted_hours": 96.0,
+        "valid_hours": 96.0,
+        "failed_hours": 0.0,
+        "violation_hours": 8.0,
+        "overload_hours": 8.0,
+        "constraint_violation_hours": 13.5,
+        "available_kwh": 2472.446596199923,
+        "observed_curtailed_kwh": 6.330044865334784,
+        "observed_losses_kwh": 212.61958523416118,
+        "complete": true,
+        "curtailed_kwh": 6.330044865334784,
+        "losses_kwh": 212.61958523416118,
+        "worst_exceedance_pu": 0.029208209847366384,
+        "mean_reward": -1.6546593160609495
+      }
+    },
+    {
+      "policy": "fixed_q_-0.5",
+      "shift": 0,
+      "selection_score": [
+        0.0,
+        11.0,
+        1.2153223840147285,
+        0.17088744811722442
+      ],
+      "summary": {
+        "attempted_hours": 96.0,
+        "valid_hours": 96.0,
+        "failed_hours": 0.0,
+        "violation_hours": 11.0,
+        "overload_hours": 0.5,
+        "constraint_violation_hours": 11.0,
+        "available_kwh": 2472.446596199923,
+        "observed_curtailed_kwh": 0.17088744811722442,
+        "observed_losses_kwh": 115.449077119553,
+        "complete": true,
+        "curtailed_kwh": 0.17088744811722442,
+        "losses_kwh": 115.449077119553,
+        "worst_exceedance_pu": 0.011446707541149292,
+        "mean_reward": -0.4127845815451148
+      }
+    },
+    {
+      "policy": "fixed_q_+0.0",
+      "shift": 0,
+      "selection_score": [
+        0.0,
+        22.0,
+        5.520630874761175,
+        3.8370018119737725e-07
+      ],
+      "summary": {
+        "attempted_hours": 96.0,
+        "valid_hours": 96.0,
+        "failed_hours": 0.0,
+        "violation_hours": 22.0,
+        "overload_hours": 0.0,
+        "constraint_violation_hours": 22.0,
+        "available_kwh": 2472.446596199923,
+        "observed_curtailed_kwh": 3.8370018119737725e-07,
+        "observed_losses_kwh": 82.78584107708704,
+        "complete": true,
+        "curtailed_kwh": 3.8370018119737725e-07,
+        "losses_kwh": 82.78584107708704,
+        "worst_exceedance_pu": 0.02412555149416762,
+        "mean_reward": -2.5193576769193844
+      }
+    },
+    {
+      "policy": "fixed_q_+0.5",
+      "shift": 0,
+      "selection_score": [
+        0.0,
+        32.5,
+        13.965204368726997,
+        0.1708879171403172
+      ],
+      "summary": {
+        "attempted_hours": 96.0,
+        "valid_hours": 96.0,
+        "failed_hours": 0.0,
+        "violation_hours": 32.5,
+        "overload_hours": 0.0,
+        "constraint_violation_hours": 32.5,
+        "available_kwh": 2472.446596199923,
+        "observed_curtailed_kwh": 0.1708879171403172,
+        "observed_losses_kwh": 109.09471356827932,
+        "complete": true,
+        "curtailed_kwh": 0.1708879171403172,
+        "losses_kwh": 109.09471356827932,
+        "worst_exceedance_pu": 0.03978362493199583,
+        "mean_reward": -8.942891230091083
+      }
+    },
+    {
+      "policy": "fixed_q_+1.0",
+      "shift": 0,
+      "selection_score": [
+        7.5,
+        35.5,
+        17.785734819941556,
+        0.20020494940920042
+      ],
+      "summary": {
+        "attempted_hours": 96.0,
+        "valid_hours": 88.5,
+        "failed_hours": 7.5,
+        "violation_hours": 33.5,
+        "overload_hours": 2.0,
+        "constraint_violation_hours": 35.5,
+        "available_kwh": 2472.446596199923,
+        "observed_curtailed_kwh": 0.20020494940920042,
+        "observed_losses_kwh": 164.27045794913602,
+        "complete": false,
+        "curtailed_kwh": null,
+        "losses_kwh": null,
+        "worst_exceedance_pu": 0.04833604399604807,
+        "mean_reward": -20.611451185229754
+      }
+    }
+  ],
+  "selected_combined": {
+    "policy": "combined",
+    "shift": -0.01,
+    "selection_score": [
+      0.0,
+      0.0,
+      0.0,
+      48.237647487593435
+    ],
+    "summary": {
+      "attempted_hours": 96.0,
+      "valid_hours": 96.0,
+      "failed_hours": 0.0,
+      "violation_hours": 0.0,
+      "overload_hours": 0.0,
+      "constraint_violation_hours": 0.0,
+      "available_kwh": 2472.446596199923,
+      "observed_curtailed_kwh": 48.237647487593435,
+      "observed_losses_kwh": 87.43044109862919,
+      "complete": true,
+      "curtailed_kwh": 48.237647487593435,
+      "losses_kwh": 87.43044109862919,
+      "worst_exceedance_pu": 0.0,
+      "mean_reward": -0.0064725874152071865
+    }
+  },
+  "selected_fixed": {
+    "policy": "fixed_q_-0.5",
+    "shift": 0,
+    "selection_score": [
+      0.0,
+      11.0,
+      1.2153223840147285,
+      0.17088744811722442
+    ],
+    "summary": {
+      "attempted_hours": 96.0,
+      "valid_hours": 96.0,
+      "failed_hours": 0.0,
+      "violation_hours": 11.0,
+      "overload_hours": 0.5,
+      "constraint_violation_hours": 11.0,
+      "available_kwh": 2472.446596199923,
+      "observed_curtailed_kwh": 0.17088744811722442,
+      "observed_losses_kwh": 115.449077119553,
+      "complete": true,
+      "curtailed_kwh": 0.17088744811722442,
+      "losses_kwh": 115.449077119553,
+      "worst_exceedance_pu": 0.011446707541149292,
+      "mean_reward": -0.4127845815451148
+    }
+  }
+}

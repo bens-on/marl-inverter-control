@@ -1,0 +1,93 @@
+---
+title: "Saved-model demonstration guide"
+author: "Alex Benson"
+format:
+  html:
+    embed-resources: true
+    toc: true
+    theme: cosmo
+---
+
+## Before the session
+
+Open a terminal in the repository parent folder, activate `.venv`, and run:
+
+```sh
+source .venv/bin/activate
+cd 01_Project
+python scripts/demo.py --verify-only
+python scripts/demo.py
+jupyter lab notebooks/04_project_report.ipynb
+```
+
+Keep the rendered report open as a readable backup. The laptop needs the supplied
+feeder, profile manifest, checkpoints, and installed Python environment; no internet
+or retraining is needed. Charge the laptop. The default demonstration uses seed 469
+and the first validation day, not the safest test seed selected after seeing results.
+
+## A short walkthrough
+
+1. State the question: can learned local P/Q control maintain voltage and transformer
+   limits with less curtailment than strong conventional controls?
+2. Show the report's architecture diagram. Local actors use local measurements; the
+   centralized critic sees feeder-wide information only during training.
+3. Show Table 1 and Figures 3–4. All learned seeds remove test-day voltage violations,
+   but only seed 470 also avoids transformer overloads. Its 228.12 kWh curtailment
+   exceeds tuned local control's 99.75 kWh. The tuned controller still has 1.5 hours
+   of small voltage violations. These are not equally feasible operating outcomes.
+4. Run `python scripts/demo.py`. Point out the loaded checkpoint update, validation
+   day ID, 48 intervals, and reported failure, voltage, transformer, and energy metrics.
+   This is actual AC replay of a saved actor, not a prerecorded claim or new test result.
+5. Open `scripts/demo.py` and `src/grid_controller/lv12_learning.py` if asked how it works.
+
+## Explain the code in engineering terms
+
+`DayEpisode.observe()` measures the current state after applying the day's inputs.
+The shared actor chooses 12 separate P/Q actions from 12 local observations.
+`LV12Environment.dispatch()` maps requests to inverter capability and solves the
+feeder. `summarize()` integrates measured power over half-hour intervals. Training
+uses a critic and reward penalties; execution needs only the actor.
+
+The report's last code cell invokes the same demonstration. To inspect another
+predeclared seed without training, run `python scripts/demo.py --seed 470` or
+`--seed 471`. Treat this as validation inspection, not an additional held-out test.
+
+## Questions to prepare for
+
+**Why not claim MARL wins?** No seed both removes all monitored violations and
+curtails less energy than the tuned local baseline. Different actions alone do not
+prove useful coordination; independent-learning ablation was not performed.
+
+**Why can voltage improve while transformer loading worsens?** Reactive current
+contributes to apparent-power loading. A voltage-only comparison hides that cost.
+The local actor does not directly measure aggregate transformer loading.
+
+**Why use synthetic days?** The supplied paper did not include the required
+household arrays. The simulation is an explicitly adapted synthetic study, not a
+reproduction of its daily results or measured weather.
+
+**What do the learning curves establish?** Validation behavior improves unevenly;
+checkpoint selection matters, and zero validation violations did not guarantee zero
+final transformer violations. Three seeds demonstrate variability, not reliability.
+
+**What is the numerical check?** A separate current-injection solve agrees at fixed
+delivered P/Q using OpenDSS-exported passive network data. It is not a second engine
+or independent validation of the physical feeder.
+
+**What would come next?** Investigate transformer-safe execution, observation
+sufficiency, and independent local learning using comparable conventional controls
+and a new untouched final dataset. Unknown line ampacities still prevent full
+thermal-compliance claims.
+
+## If something fails
+
+If hashes fail, restore the exact supplied files rather than bypassing the check.
+If a package is missing, activate the project environment and install `requirements.txt`.
+If a solve fails, report the failed coverage; do not describe it as a successful run.
+Use the saved-output HTML to discuss prior results while clearly distinguishing it
+from a live demonstration. Do not start training during the session.
+
+## AI assistance
+
+OpenAI Codex assisted with code, debugging, analysis, and preparation of this guide.
+The author is responsible for verification and for explaining the submitted work.
